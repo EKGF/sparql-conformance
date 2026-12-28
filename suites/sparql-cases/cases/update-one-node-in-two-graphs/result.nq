@@ -1,0 +1,4 @@
+<http://example.org/a> <http://example.org/p> _:b1 .
+<http://example.org/a> <http://example.org/p> _:b1 <http://example.org/g1> .
+_:b1 <http://example.org/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:b1 <http://example.org/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .

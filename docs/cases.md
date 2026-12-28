@@ -7,7 +7,7 @@ description: What the suite sparql-cases asks, where its answers come from, and 
 
 # Our own cases
 
-The suite `sparql-cases` has 119 small cases. Each asks about one sentence of a standard that the tests of the W3C leave out or only touch.
+The suite `sparql-cases` has 120 small cases. Each asks about one sentence of a standard that the tests of the W3C leave out or only touch.
 Products get these wrong easily, because a fast plan or the language that they are written in does something else.
 
 | Name starts with | Cases | What it asks |
@@ -18,7 +18,7 @@ Products get these wrong easily, because a fast plan or the language that they a
 | `count-`, `group-concat-`, `min-max-`, `sum-`, `aggregates-` | 19 | Counting, joining texts, and terms that come back as they were |
 | `order-`, `less-`, `equal-`, `in-`, `condition-` and others | 30 | Which value is less, which are equal, and what counts as true? |
 | `regex-`, `replace-` | 11 | The patterns of XPath, and not those of a programming language |
-| `update-` | 11 | The dataset after an update |
+| `update-` | 12 | The dataset after an update |
 
 Two cases are for SPARQL 1.1 only, because the draft of 1.2 changed what counts as true. The others are for 1.1 and 1.2.
 
@@ -43,6 +43,11 @@ The answer never comes from a product. Each query starts with the title of the c
 
 If a standard leaves a choice, there is no case:
 
+- **EXISTS with more than a pattern.** SPARQL 1.1 replaces "every occurrence of a variable" in the group
+  ([section 18.6](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_substitute)). For a subquery that doesn't return the variable, that
+  gives another answer than the W3C's list of errata and some products. For a variable of the outer query in `BIND`, `VALUES` or `MINUS` inside
+  `EXISTS`, the result of the replacement is not defined. The cases `scope-exists`, `scope-not-exists` and `graph-in-exists` have only patterns and
+  `FILTER` inside, and there the replacement has one meaning.
 - **Errors.** [Section 17.6](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#extensionFunctions) and the text about operators let a product
   give a value where the standard has a type error. So no case expects an error, or a variable without a value because of one. That is why the
   cases about scope ask `BOUND(?v)`.

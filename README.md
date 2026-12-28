@@ -12,7 +12,7 @@ Your product depends on this crate, as a development dependency. This crate depe
 
 | Suite | What it has |
 | --- | --- |
-| `SparqlSuite::sparql_cases()` | 119 | Our own small cases for SPARQL 1.1 and 1.2: scope, graphs, aggregates, comparison of values, patterns and updates |
+| `SparqlSuite::sparql_cases()` | 120 | Our own small cases for SPARQL 1.1 and 1.2: scope, graphs, aggregates, comparison of values, patterns and updates |
 | `SparqlSuite::w3c_sparql10()` | 484 tests: 285 queries with their answer, 199 texts that are right or wrong SPARQL |
 | `SparqlSuite::w3c_sparql11()` | 601 tests: queries, updates, formats of results, federated queries, entailment, and right or wrong texts |
 | `SparqlSuite::w3c_sparql12()` | 271 tests for the drafts of 1.2, most of them about triple terms |

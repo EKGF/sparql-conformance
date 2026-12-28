@@ -98,11 +98,15 @@ class Case:
         return found + [{'graph': EX + graph, 'document': write(f'{name}-{graph}', text)} for graph, text in sorted(graphs.items())]
 
     def facts(self, name: str, text: str) -> str:
-        return self.add(name, 'nq', as_text(ox.parse(f'{head("@prefix", " .")}{text}', format=ox.RdfFormat.TURTLE)))
+        # TriG is Turtle with graphs.
+        return self.add(name, 'nq', as_text(ox.parse(f'{head("@prefix", " .")}{text}', format=ox.RdfFormat.TRIG)))
 
     def result(self) -> dict:
         """What the index says about the right answer."""
         if self.kind == 'update':
+            if 'after_dataset' in self.entry:
+                # One document for all graphs says which of them share a blank node.
+                return {'result': [{'graph': None, 'document': self.facts('result', self.entry.pop('after_dataset'))}]}
             after, graphs = self.entry.pop('after'), self.entry.pop('after_graphs', {})
             return {'result': self.dataset('result', after, graphs, self.facts)}
         fields = {'form': 'solutions', 'ordered': self.entry.pop('ordered', False), 'reduced': False, 'calculated': []}

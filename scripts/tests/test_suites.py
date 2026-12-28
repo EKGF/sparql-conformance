@@ -36,7 +36,7 @@ class Suites(unittest.TestCase):
     def test_the_numbers(self):
         numbers = {folder.name: (len(index['cases']), sum(len(case['checks']) for case in index['cases']))
                    for folder, index in self.indexes.items()}
-        self.assertEqual(numbers, {'sparql-cases': (119, 119), 'w3c-sparql10': (484, 484), 'w3c-sparql11': (601, 608), 'w3c-sparql12': (271, 271),
+        self.assertEqual(numbers, {'sparql-cases': (120, 120), 'w3c-sparql10': (484, 484), 'w3c-sparql11': (601, 608), 'w3c-sparql12': (271, 271),
                                    'w3c-sparql12-rl': (394, 394)})
 
     def test_every_document_is_there_with_its_checksum(self):

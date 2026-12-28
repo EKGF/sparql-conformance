@@ -7488,6 +7488,72 @@
       ]
     },
     {
+      "id": "update-one-node-in-two-graphs",
+      "name": "update-one-node-in-two-graphs",
+      "iri": null,
+      "title": "A blank node that WHERE finds is the same node in the graph that gets it",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "update",
+          "path": "cases/update-one-node-in-two-graphs/update.ru",
+          "media_type": "application/sparql-update",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "41c3116cabce97f159bf917bc7ac7a7f44defb36b90b4d588eb8a5c7c3113457",
+          "derived_from": null
+        },
+        {
+          "name": "data",
+          "path": "cases/update-one-node-in-two-graphs/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9229397db513e52836209c1921da02af6208fe6919e6827292c7631484678785",
+          "derived_from": null
+        },
+        {
+          "name": "result",
+          "path": "cases/update-one-node-in-two-graphs/result.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "f1f0abdf6f4ce33626672fb76be4d9a0aab2fbed6022ebbeff9d7291fcea0ccb",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "update-one-node-in-two-graphs/update",
+          "kind": "update",
+          "update": "update",
+          "dataset": [
+            {
+              "graph": null,
+              "document": "data"
+            }
+          ],
+          "services": [],
+          "requires": [],
+          "result": [
+            {
+              "graph": null,
+              "document": "result"
+            }
+          ],
+          "profiles": [
+            "sparql11-update",
+            "sparql12-update"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "update-pattern-once",
       "name": "update-pattern-once",
       "iri": null,

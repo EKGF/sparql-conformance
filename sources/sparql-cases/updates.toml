@@ -52,6 +52,14 @@ after = ':a :p 1 ; :has [ :value 1 ] . :b :p 1 ; :has [ :value 1 ] .'
 follows = ["update:insert", "query:templatesWithBNodes"]
 
 [[case]]
+id = "update-one-node-in-two-graphs"
+title = "A blank node that WHERE finds is the same node in the graph that gets it"
+data = ':a :p [ :q 1 ] .'
+update = "INSERT { GRAPH :g1 { ?s ?p ?o } } WHERE { ?s ?p ?o }"
+after_dataset = ':a :p _:n . _:n :q 1 . :g1 { :a :p _:n . _:n :q 1 . }'
+follows = ["update:def_datasetPattern", "update:deleteInsert"]
+
+[[case]]
 id = "update-scope"
 title = "A group in WHERE of an update doesn't see the variables around it"
 update = "INSERT { :x :bound ?z } WHERE { :x :q ?v . { BIND(BOUND(?v) AS ?z) } }"
