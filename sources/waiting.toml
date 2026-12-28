@@ -1,0 +1,14 @@
+# Cases of our own that wait, because the text of the standard doesn't give the right answer. No program reads this file.
+
+[[waiting]]
+subject = "Operators of the same rank, from left to right"
+example = "SELECT (100 / 10 * 2 AS ?a) (10 - 4 - 3 AS ?b) WHERE {}"
+expected = "20 and 3, if the operators go from left to right"
+reason = """
+The grammar has a flat list, MultiplicativeExpression ::= UnaryExpression ( '*' UnaryExpression | '/' UnaryExpression )*, and the same for + and -. No \
+sentence says in which order the list is evaluated. SPARQL 1.1 and the draft of 1.2 say "left-to-right" only for property paths (section 9.1) and \
+"left-associative" only for OPTIONAL (section 6.1). The issue below is about this test. Those who answered expect 20 and 3, but found no text that \
+says so, and one of them proposes a sentence for section 17.2 of SPARQL 1.2."""
+until = "The specification says it, or the W3C's suite has the test."
+reference = "https://github.com/w3c/rdf-tests/issues/429"
+read = "2026-12-28"

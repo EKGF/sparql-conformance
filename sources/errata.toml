@@ -26,7 +26,7 @@ reference = "https://www.w3.org/TR/turtle/#abbrev"
 id = "rules-are-missing"
 suite = "w3c-sparql11"
 cases = ["entailment-rif01", "entailment-rif03", "entailment-rif04", "entailment-rif06"]
-class = "wrong-file"
+class = "missing-input"
 reason = """
 The question isn't complete. The data points to a file with rules in RIF by rif:usedWithProfile, and the repository has none of these files. Without \
 the rules nobody can find the expected answer."""
