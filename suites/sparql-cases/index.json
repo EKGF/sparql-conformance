@@ -4398,7 +4398,7 @@
       "id": "order-two-keys",
       "name": "order-two-keys",
       "iri": null,
-      "title": "The second condition of ORDER BY decides when the first says that two rows are equal, and 1 equals 1.0",
+      "title": "The second condition of ORDER BY decides when two rows have the same term for the first",
       "origin": "own",
       "documents": [
         {
@@ -4407,7 +4407,7 @@
           "media_type": "application/sparql-query",
           "base": null,
           "declared_encoding": null,
-          "sha256": "776b8ade3bd9676090162bb46312ecd2d2a3c29546d0d4d616d46ca31c9361df",
+          "sha256": "9ec742432adea21ee93dab742f4977f86bb7f58ab28941024d74f8863d350b7e",
           "derived_from": null
         },
         {
@@ -4416,7 +4416,7 @@
           "media_type": "application/n-quads",
           "base": null,
           "declared_encoding": null,
-          "sha256": "33e2df663b9ecde3713ea5757dd4426c040a61a90ca5ca1adfe254c192c65952",
+          "sha256": "63a23fd897a3876d7790ffd2f21f34108f6b56f07bd39454f9690f2b029ab6f9",
           "derived_from": null
         }
       ],

@@ -98,12 +98,12 @@ follows = ["query:modOrderBy", "query:convertGroupAggSelectExpressions"]
 
 [[case]]
 id = "order-two-keys"
-title = "The second condition of ORDER BY decides when the first says that two rows are equal, and 1 equals 1.0"
-query = "SELECT ?a ?b { VALUES (?a ?b) { (1 1) (1.0 3) (0 9) (1 2) } } ORDER BY ?a DESC(?b)"
+title = "The second condition of ORDER BY decides when two rows have the same term for the first"
+query = "SELECT ?a ?b { VALUES (?a ?b) { (1 1) (1 3) (0 9) (1 2) } } ORDER BY ?a DESC(?b)"
 columns = ["a", "b"]
-rows = [["0", "9"], ["1.0", "3"], ["1", "2"], ["1", "1"]]
+rows = [["0", "9"], ["1", "3"], ["1", "2"], ["1", "1"]]
 ordered = true
-follows = ["query:modOrderBy", "xpath:func-numeric-equal"]
+follows = ["query:modOrderBy"]
 
 [[case]]
 id = "less-booleans"

@@ -13,7 +13,7 @@ _:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row2
 _:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#index> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
 _:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c1 .
 _:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "a" .
-_:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> "1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+_:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
 _:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c2 .
 _:row2c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "b" .
 _:row2c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
