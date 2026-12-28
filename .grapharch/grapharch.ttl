@@ -1,0 +1,10 @@
+# How GraphArch builds the website.
+@prefix ga: <https://ekgf.org/ontology/grapharch#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+[] a ga:Project ;
+    dct:title "SPARQL conformance" ;
+    ga:publicationUrl <https://ekgf.org/sparql-conformance/> ;
+    # docs/index.md is the start page, and not the README. The graphs in suites are
+    # questions for products, and some are wrong on purpose. They are not knowledge of ours.
+    ga:excludeSourcePath "README.md" , "suites" , "sources" , "tests" , "scripts" .

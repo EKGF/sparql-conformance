@@ -1,0 +1,52 @@
+name: GraphArch
+# Builds the website from this repository on every pull request, and deploys it to
+# GitHub Pages from main. The daily run takes the latest GraphArch release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+permissions:
+  contents: read
+jobs:
+  build:
+    concurrency:
+      group: website-build-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the latest verified GraphArch release
+        id: grapharch
+        uses: EKGF/grapharch/.github/actions/grapharch@latest
+        with:
+          mode: install
+      - name: Build the website
+        env:
+          GRAPHARCH: ${{ steps.grapharch.outputs.binary-path }}
+        run: '"$GRAPHARCH" build --offline --strict . --output output/grapharch'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: output/grapharch/site
+  deploy:
+    concurrency:
+      group: website-deploy
+      cancel-in-progress: false
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,82 @@
+name: Release
+# While the release gate is open, every push to main whose "CI" workflow passes becomes the
+# next patch release, through the shared EKGF workflow (EKGF/.github, release.yml). The gate is the
+# `publish` key in Cargo.toml: `false` keeps it closed.
+#
+# crates.io refuses trusted publishing in a run that `workflow_run` started. So that run only starts
+# a second run of this file, for the commit that was tested, and the second run releases.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tested:
+        description: The commit on main that passed CI
+        required: true
+        type: string
+permissions: {}
+jobs:
+  start:
+    if: >-
+      github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      # The commit that would be released.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - id: gate
+        run: python3 -B scripts/release_gate.py
+      - name: Start the release of the tested commit
+        if: steps.gate.outputs.open == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED: ${{ github.event.workflow_run.head_sha }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main -f tested="$TESTED"
+  check:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      open: ${{ steps.gate.outputs.open }}
+    steps:
+      - name: Check that this commit is the one that passed CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED: ${{ inputs.tested }}
+        run: |
+          if [ "$TESTED" != "$GITHUB_SHA" ]; then
+            echo "main is at $GITHUB_SHA and no longer at $TESTED: the next CI run releases it" >&2
+            exit 1
+          fi
+          passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --event push \
+            --commit "$GITHUB_SHA" --status success --json databaseId --jq length) || exit 1
+          if [ "$passed" = 0 ]; then
+            echo "CI has not passed for $GITHUB_SHA" >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: gate
+        run: python3 -B scripts/release_gate.py
+  release:
+    needs: check
+    if: needs.check.outputs.open == 'true'
+    uses: EKGF/.github/.github/workflows/release.yml@main
+    permissions:
+      contents: write
+      actions: write
+      id-token: write
+    with:
+      version-file: cargo
+      publish-crates: true

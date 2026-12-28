@@ -1,0 +1,28 @@
+[package]
+name = "sparql-conformance"
+description = "Conformance suites for SPARQL: the tests of the W3C for 1.0, 1.1, and the drafts of 1.2 and of SPARQL 1.2 RL"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99.1"
+# The code is MIT (LICENSE). The package also holds tests of the W3C: those for SPARQL under its 3-clause BSD licence, with two old files under its
+# software notice of 2002, and those for SPARQL RL under its Software and Document License of 2023. See LICENSE.txt in each folder of suites/.
+# The licence of 2023 has no name of its own in SPDX: it is the one of 2015 with another name for the W3C.
+license = "MIT AND BSD-3-Clause AND W3C AND W3C-20150513"
+repository = "https://github.com/EKGF/sparql-conformance"
+homepage = "https://ekgf.org/sparql-conformance/"
+readme = "README.md"
+keywords = ["sparql", "rdf", "conformance", "query", "w3c"]
+categories = ["development-tools::testing"]
+include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
+# The release gate. It is closed: nothing can be released or published.
+# `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
+publish = false
+
+[lints.rust]
+warnings = "deny"
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

@@ -1,0 +1,48 @@
+# How to change this crate
+
+You need Rust, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The toolchain is in `rust-toolchain.toml`. 
+
+## Test
+
+```sh
+cargo fmt --all --check
+cargo clippy --lib --tests -- -D warnings
+cargo test
+python3 -B -m unittest discover -s scripts/tests
+uv run --with pyoxigraph==0.5.14 python -B -m unittest discover -s scripts/tests
+grapharch build --offline --strict . --output output/grapharch
+```
+
+`cog install-hook commit-msg` makes Git check the message, the format and Clippy at every commit.
+
+## The suites
+
+Do not edit the files in `suites/`. Programs write them:
+
+| Command | What it does |
+| --- | --- |
+| `uv run scripts/update_w3c.py <clone of w3c/rdf-tests> <clone of w3c/data-shapes>` | Writes the four suites and `docs/numbers.md`, from the commits in `sources/w3c.toml`. With `--check` it changes nothing, and fails if something differs. Each time it also proves that every file is a copy and that no test is lost |
+| `uv run scripts/check_expected.py` | Do the expected results hold together? |
+
+## Rules
+
+- A case says what is right by the specification, and never what a product does. Name the sections in `follows`. If the text leaves a choice,
+  don't make a case of it.
+- Never change a file of the W3C. If a test is wrong, add an erratum with evidence to `sources/errata.toml`.
+- Results of other products don't belong here.
+- Suites keep a checksum of each document. So Git never changes line ends here; see `.gitattributes`.
+
+## Release
+
+Nothing can be released while `Cargo.toml` has `publish = false`. That is the gate. With an open gate every push to `main` that passes CI becomes the next patch release.
+An owner opens it once, in this order:
+
+1. Release `conformance-core`. Wait until crates.io has it.
+2. Remove `path` from `conformance-core` in `Cargo.toml`, and make the version `">=0.0.1, <0.1.0"`. Run `cargo update --workspace` and
+   `python3 scripts/test_package.py`, and commit.
+3. Make the repository `EKGF/sparql-conformance`, push `main`, and set Pages to "GitHub Actions". Make the environments `github-pages` and
+   `crates-io`, both only for `main`. Wait until CI passes.
+4. On a branch: set `version = "0.0.1"` and `publish = ["crates-io"]`, run `cargo update --workspace`, and commit. Then run `cargo publish` with
+   your own key, and push the tag `v0.0.1`.
+5. On crates.io, add a trusted publisher: owner `EKGF`, repository `sparql-conformance`, workflow `release.yml`, environment `crates-io`. Remove your key.
+6. Merge the branch.
