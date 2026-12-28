@@ -1,6 +1,19 @@
 # How to change this crate
 
-You need Rust, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The toolchain is in `rust-toolchain.toml`. 
+You need Rust, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The toolchain is in `rust-toolchain.toml`.
+
+## Until `conformance-core` and `conformance-profiles` are on crates.io
+
+`Cargo.toml` asks crates.io for `conformance-core`, which needs `conformance-profiles`. Until they are published there, Cargo needs local
+copies. Clone [both](https://github.com/EKGF) next to this folder, and write `.cargo/config.toml` here:
+
+```toml
+[patch.crates-io]
+conformance-core.path = "../conformance-core"
+conformance-profiles.path = "../conformance-profiles"
+```
+
+Git ignores the file, so it never gets into a commit or a package. Remove it after both releases.
 
 ## Test
 
@@ -39,8 +52,8 @@ Nothing can be released while `Cargo.toml` has `publish = false`. That is the ga
 An owner opens it once, in this order:
 
 1. Release `conformance-core`. Wait until crates.io has it.
-2. Remove `path` from `conformance-core` in `Cargo.toml`, and make the version `">=0.0.1, <0.1.0"`. Run `cargo update --workspace` and
-   `python3 scripts/test_package.py`, and commit.
+2. Here, on `main` and before the first push: remove `.cargo/config.toml`, and run `cargo update --workspace` and
+   `python3 scripts/test_package.py`. `Cargo.lock` now has the source and the checksum of both crates. Commit it.
 3. Make the repository `EKGF/sparql-conformance`, push `main`, and set Pages to "GitHub Actions". Make the environments `github-pages` and
    `crates-io`, both only for `main`. Wait until CI passes.
 4. On a branch: set `version = "0.0.1"` and `publish = ["crates-io"]`, run `cargo update --workspace`, and commit. Then run `cargo publish` with

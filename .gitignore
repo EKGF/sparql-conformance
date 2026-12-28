@@ -5,3 +5,5 @@ __pycache__/
 node_modules/
 /output/
 .grapharch/output/
+# Where the local copies of other crates are. See CONTRIBUTING.md.
+/.cargo/config.toml

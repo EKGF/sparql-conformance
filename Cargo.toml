@@ -20,8 +20,8 @@ include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Carg
 publish = false
 
 [dependencies]
-# From the folder next to this one until it is published. The release gate refuses the path.
-conformance-core = { version = ">=0.0.0, <0.1.0", path = "../conformance-core", features = ["drafts"] }
+# Until it is published, a local copy stands in for it. See CONTRIBUTING.md.
+conformance-core = { version = "0.0", features = ["drafts"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
