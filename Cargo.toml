@@ -18,6 +18,13 @@ include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Carg
 # `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
 publish = false
 
+[dependencies]
+# From the folder next to this one until it is published. The release gate refuses the path.
+conformance-core = { version = ">=0.0.0, <0.1.0", path = "../conformance-core", features = ["drafts"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
 [lints.rust]
 warnings = "deny"
 missing_docs = "deny"
