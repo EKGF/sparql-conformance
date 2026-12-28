@@ -1,0 +1,10 @@
+# A cast to a number leaves out the spaces around it.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#FunctionMapping
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#casting-from-strings
+# https://www.w3.org/TR/sparql12-query/#FunctionMapping
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#casting-from-strings
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (xsd:integer(" 1 ") = 1 AS ?a) (xsd:decimal("\t1.5\n") = 1.5 AS ?b) {}

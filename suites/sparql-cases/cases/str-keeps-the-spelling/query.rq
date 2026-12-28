@@ -1,0 +1,8 @@
+# STR gives the text of a literal as it was written.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-str
+# https://www.w3.org/TR/sparql12-query/#func-str
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?k (STR(?v) AS ?s) { VALUES (?k ?v) { (1 "01"^^xsd:integer) (2 1.50) (3 99999999999999999999) (4 "1"^^xsd:boolean) (5 "x"@en) } }

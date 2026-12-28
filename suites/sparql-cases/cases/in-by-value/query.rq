@@ -1,0 +1,10 @@
+# IN and NOT IN compare with =, so 1 is in (1.0).
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-in
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-not-in
+# https://www.w3.org/TR/sparql12-query/#func-in
+# https://www.w3.org/TR/sparql12-query/#func-not-in
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (1 IN (2, 1.0) AS ?a) (1 NOT IN (2, 1.0) AS ?b) (:i IN (:j, :i) AS ?c) {}

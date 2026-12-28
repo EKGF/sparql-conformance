@@ -1,0 +1,16 @@
+# With the flag x spaces in the pattern don't count, and with i the case doesn't.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-regex
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#flags
+# https://www.w3.org/TR/sparql12-query/#func-regex
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#flags
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+  (REGEX("ab", "^a b$", "x") AS ?v1)
+  (REGEX("ab", "^a b$") AS ?v2)
+  (REGEX("AB", "^ab$", "i") AS ?v3)
+  (REGEX("AB", "^ab$") AS ?v4)
+  (REGEX("AB", "^a b$", "xi") AS ?v5)
+{}

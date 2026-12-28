@@ -70,6 +70,7 @@ jobs:
               git -C "$RUNNER_TEMP/$name" fetch --quiet --depth 1 "https://github.com/w3c/$name" "$commit" || exit $?
           done
       - run: uv run scripts/update_w3c.py "$RUNNER_TEMP/rdf-tests" "$RUNNER_TEMP/data-shapes" --check
+      - run: uv run scripts/write_cases.py --check
       - run: uv run scripts/check_expected.py
       - run: uv run --with pyoxigraph==0.5.14 python -B -m unittest discover -s scripts/tests
   package:

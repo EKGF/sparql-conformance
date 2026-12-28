@@ -1,0 +1,10 @@
+# CONSTRUCT can have GROUP BY, and VALUES at the end joins with its groups.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#rConstructQuery
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#sparqlAlgebraFinalValues
+# https://www.w3.org/TR/sparql12-query/#rConstructQuery
+# https://www.w3.org/TR/sparql12-query/#sparqlAlgebraFinalValues
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT { ?s :rank ?rank } WHERE { ?s ?p ?o } GROUP BY ?s VALUES (?s ?rank) { (:x 1) (:y 2) }

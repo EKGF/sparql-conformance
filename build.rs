@@ -10,7 +10,8 @@ use std::{
 };
 
 /// The folder of each suite and the name of its table.
-const SUITES: [(&str, &str); 4] = [
+const SUITES: [(&str, &str); 5] = [
+    ("sparql-cases", "SPARQL_CASES"),
     ("w3c-sparql10", "W3C_SPARQL10"),
     ("w3c-sparql11", "W3C_SPARQL11"),
     ("w3c-sparql12", "W3C_SPARQL12"),

@@ -36,7 +36,7 @@ class Suites(unittest.TestCase):
     def test_the_numbers(self):
         numbers = {folder.name: (len(index['cases']), sum(len(case['checks']) for case in index['cases']))
                    for folder, index in self.indexes.items()}
-        self.assertEqual(numbers, {'w3c-sparql10': (484, 484), 'w3c-sparql11': (601, 608), 'w3c-sparql12': (271, 271),
+        self.assertEqual(numbers, {'sparql-cases': (119, 119), 'w3c-sparql10': (484, 484), 'w3c-sparql11': (601, 608), 'w3c-sparql12': (271, 271),
                                    'w3c-sparql12-rl': (394, 394)})
 
     def test_every_document_is_there_with_its_checksum(self):
@@ -68,8 +68,20 @@ class Suites(unittest.TestCase):
                        'query': lambda: [check['result']],
                        'write-result': lambda: [] if check['write_as'] == MEDIA_TYPES['csv'] else [check['result']]}
             for name in answers.get(check['kind'], list)():
+                if case['origin'] == 'own':
+                    self.assertRegex(name, '^result', check['id'])
+                    self.assertNotIn(name, asked, check['id'])
+                    continue
                 part = 'expected-solutions' if check.get('form') in ('solutions', 'boolean') else 'expected-facts'
                 self.assertEqual(documents[name]['derived_from']['part'], part, check['id'])
+
+    def test_each_own_case_names_its_sections(self):
+        for case, check in self.checks():
+            if case['origin'] == 'own':
+                [document] = [document for document in case['documents'] if document['name'] == check['kind']]
+                lines = (SUITES / 'sparql-cases' / document['path']).read_text(encoding='utf-8').splitlines()
+                self.assertEqual(lines[0], f'# {case["title"]}.')
+                self.assertRegex(lines[1], r'^# https://www\.w3\.org/TR/\S+#\S+$', case['id'])
 
     def test_every_erratum_is_used(self):
         errata = tomllib.loads((ROOT / 'sources/errata.toml').read_text(encoding='utf-8'))['erratum']
@@ -77,7 +89,7 @@ class Suites(unittest.TestCase):
         self.assertEqual(used, {erratum['id'] for erratum in errata})
 
     def test_no_script_names_a_place_on_a_computer(self):
-        for path in [*ROOT.glob('scripts/**/*.py'), *ROOT.glob('sources/*'), *ROOT.glob('docs/*')]:
+        for path in [*ROOT.glob('scripts/**/*.py'), *(path for path in ROOT.glob('sources/**/*') if path.is_file()), *ROOT.glob('docs/*')]:
             self.assertIsNone(re.search(r'/(Users|home)/\w', path.read_text(encoding='utf-8')), path.name)
 
 

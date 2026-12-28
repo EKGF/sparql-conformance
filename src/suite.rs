@@ -13,6 +13,15 @@ use {
 pub struct SparqlSuite(Suite);
 
 impl SparqlSuite {
+    /// Our own small cases for SPARQL 1.1 and 1.2: scope, graphs, aggregates,
+    /// comparison of values, patterns and updates.
+    ///
+    /// # Errors
+    /// When its index is wrong, which the tests of this crate exclude.
+    pub fn sparql_cases() -> Result<Self, SuiteError> {
+        Suite::open_embedded(embedded::sparql_cases).map(Self)
+    }
+
     /// The tests of the W3C for SPARQL 1.0.
     ///
     /// # Errors

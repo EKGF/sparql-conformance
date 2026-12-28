@@ -1,0 +1,263 @@
+# Which value is less, which are equal, and what counts as true.
+
+[data]
+rows = ':r1 a :R ; :v _:b . :r2 a :R ; :v :i . :r3 a :R ; :v "s" . :r4 a :R .'
+
+[[case]]
+id = "order-booleans"
+title = "ORDER BY puts false before true"
+query = "SELECT ?v { VALUES ?v { true false } } ORDER BY ?v"
+columns = ["v"]
+rows = [["false"], ["true"]]
+ordered = true
+follows = ["query:modOrderBy", "xpath:func-boolean-less-than"]
+
+[[case]]
+id = "order-booleans-down"
+title = "ORDER BY DESC puts true before false"
+query = "SELECT ?v { VALUES ?v { false true } } ORDER BY DESC(?v)"
+columns = ["v"]
+rows = [["true"], ["false"]]
+ordered = true
+follows = ["query:modOrderBy", "xpath:func-boolean-less-than"]
+
+[[case]]
+id = "order-numbers-of-each-type"
+title = "ORDER BY compares numbers by value, also when their types differ"
+query = "SELECT ?v { VALUES ?v { 10 \"2.5\"^^xsd:double \"-3\"^^xsd:byte 9 1.5 \"9.5\"^^xsd:float \"3\"^^xsd:unsignedLong } } ORDER BY ?v"
+columns = ["v"]
+rows = [['"-3"^^xsd:byte'], ["1.5"], ['"2.5"^^xsd:double'], ['"3"^^xsd:unsignedLong'], ["9"], ['"9.5"^^xsd:float'], ["10"]]
+ordered = true
+follows = ["query:modOrderBy", "query:operandDataTypes"]
+
+[[case]]
+id = "order-exact-integers"
+title = "ORDER BY tells integers apart that are the same as doubles"
+query = "SELECT ?v { VALUES ?v { 9007199254740993 9007199254740994 9007199254740992 } } ORDER BY ?v"
+columns = ["v"]
+rows = [["9007199254740992"], ["9007199254740993"], ["9007199254740994"]]
+ordered = true
+follows = ["query:modOrderBy", "xpath:func-numeric-less-than"]
+
+[[case]]
+id = "order-long-integers"
+title = "ORDER BY compares integers of more than 64 bits by value"
+query = "SELECT ?v { VALUES ?v { 99999999999999999999 1 -99999999999999999999 18446744073709551616 } } ORDER BY ?v"
+columns = ["v"]
+rows = [["-99999999999999999999"], ["1"], ["18446744073709551616"], ["99999999999999999999"]]
+ordered = true
+long_numbers = true
+follows = ["query:modOrderBy", "xpath:func-numeric-less-than"]
+
+[[case]]
+id = "order-kinds"
+title = "ORDER BY puts what is unbound first, then blank nodes, IRIs and literals"
+use = "rows"
+query = "SELECT ?r { ?r a :R OPTIONAL { ?r :v ?v } } ORDER BY ?v"
+columns = ["r"]
+rows = [[":r4"], [":r1"], [":r2"], [":r3"]]
+ordered = true
+follows = ["query:modOrderBy"]
+
+[[case]]
+id = "order-kinds-down"
+title = "ORDER BY DESC puts literals first, then IRIs, blank nodes and what is unbound"
+use = "rows"
+query = "SELECT ?r { ?r a :R OPTIONAL { ?r :v ?v } } ORDER BY DESC(?v)"
+columns = ["r"]
+rows = [[":r3"], [":r2"], [":r1"], [":r4"]]
+ordered = true
+follows = ["query:modOrderBy"]
+
+[[case]]
+id = "order-iris-by-character"
+title = "ORDER BY compares IRIs by the numbers of their characters, so capitals come first"
+query = "SELECT ?v { VALUES ?v { :a :Z :b :A } } ORDER BY ?v"
+columns = ["v"]
+rows = [[":A"], [":Z"], [":a"], [":b"]]
+ordered = true
+follows = ["query:modOrderBy", "query:OperatorMapping"]
+
+[[case]]
+id = "order-texts-by-character"
+title = "ORDER BY compares texts by the numbers of their characters, also above 65,535"
+query = "SELECT ?v { VALUES ?v { \"\\U0001F600\" \"\\uFF5E\" \"a\" \"B\" \"\\u00E9\" } } ORDER BY ?v"
+columns = ["v"]
+rows = [['"B"'], ['"a"'], ['"\u00E9"'], ['"\uFF5E"'], ['"\U0001F600"']]
+ordered = true
+follows = ["query:modOrderBy", "query:OperatorMapping"]
+
+[[case]]
+id = "order-by-variable-not-selected"
+title = "ORDER BY can use a variable that SELECT leaves out"
+query = "SELECT ?a { VALUES (?a ?b) { (1 3) (2 1) (3 2) } } ORDER BY ?b"
+columns = ["a"]
+rows = [["2"], ["3"], ["1"]]
+ordered = true
+follows = ["query:modOrderBy", "query:convertGroupAggSelectExpressions"]
+
+[[case]]
+id = "order-two-keys"
+title = "The second condition of ORDER BY decides when the first says that two rows are equal, and 1 equals 1.0"
+query = "SELECT ?a ?b { VALUES (?a ?b) { (1 1) (1.0 3) (0 9) (1 2) } } ORDER BY ?a DESC(?b)"
+columns = ["a", "b"]
+rows = [["0", "9"], ["1.0", "3"], ["1", "2"], ["1", "1"]]
+ordered = true
+follows = ["query:modOrderBy", "xpath:func-numeric-equal"]
+
+[[case]]
+id = "less-booleans"
+title = "false is less than true"
+query = "SELECT (false < true AS ?a) (true > false AS ?b) (true < false AS ?c) (true <= true AS ?d) (false >= true AS ?e) {}"
+columns = ["a", "b", "c", "d", "e"]
+rows = [["true", "true", "false", "true", "false"]]
+follows = ["query:OperatorMapping", "xpath:func-boolean-less-than"]
+
+[[case]]
+id = "less-exact-integers"
+title = "Integers are compared exactly, also above 2 to the power 53"
+query = "SELECT (9007199254740992 < 9007199254740993 AS ?a) (9007199254740992 = 9007199254740993 AS ?b) {}"
+columns = ["a", "b"]
+rows = [["true", "false"]]
+follows = ["query:OperatorMapping", "xpath:func-numeric-less-than", "xpath:func-numeric-equal"]
+
+[[case]]
+id = "less-exact-decimals"
+title = "Decimals are compared exactly, also with 17 digits"
+query = "SELECT (0.10000000000000001 < 0.10000000000000002 AS ?a) (0.10000000000000001 = 0.1 AS ?b) {}"
+columns = ["a", "b"]
+rows = [["true", "false"]]
+follows = ["query:OperatorMapping", "xpath:func-numeric-less-than", "xpath:func-numeric-equal"]
+
+[[case]]
+id = "less-long-integers"
+title = "Integers of more than 64 bits are compared by value"
+query = "SELECT (99999999999999999999 > 1 AS ?a) (-99999999999999999999 < -5 AS ?b) (99999999999999999999 = 99999999999999999998 AS ?c) (18446744073709551616 > 18446744073709551615 AS ?d) {}"
+columns = ["a", "b", "c", "d"]
+rows = [["true", "true", "false", "true"]]
+long_numbers = true
+follows = ["query:OperatorMapping", "xpath:func-numeric-less-than", "xpath:func-numeric-equal"]
+
+[[case]]
+id = "less-nan"
+title = "NaN is not less than a number, not greater, and not equal to itself"
+query = "SELECT (?n < 5 AS ?a) (?n > 5 AS ?b) (?n = ?n AS ?c) (?n != ?n AS ?d) { VALUES ?n { \"NaN\"^^xsd:double } }"
+columns = ["a", "b", "c", "d"]
+rows = [["false", "false", "false", "true"]]
+follows = ["query:OperatorMapping", "xpath:func-numeric-less-than", "xpath:func-numeric-equal"]
+
+[[case]]
+id = "equal-moments"
+title = "The same moment in two time zones is equal"
+query = "SELECT (?a = ?b AS ?x) (?a < ?c AS ?y) { VALUES (?a ?b ?c) { (\"2020-01-01T00:00:00Z\"^^xsd:dateTime \"2020-01-01T01:00:00+01:00\"^^xsd:dateTime \"2020-01-01T00:00:00-01:00\"^^xsd:dateTime) } }"
+columns = ["x", "y"]
+rows = [["true", "true"]]
+follows = ["query:OperatorMapping", "xpath:func-dateTime-equal", "xpath:func-dateTime-less-than"]
+
+[[case]]
+id = "equal-values-other-terms"
+title = "Another spelling of a number is equal for = and is not the same term for a join"
+data = ':x :p 1 . :y :q "01"^^xsd:integer .'
+query = "SELECT ?v ?w ?j { :x :p ?v . :y :q ?w FILTER(?v = ?w) OPTIONAL { :y :q ?v BIND(1 AS ?j) } }"
+columns = ["v", "w", "j"]
+rows = [["1", '"01"^^xsd:integer', ""]]
+follows = ["query:OperatorMapping", "query:defn_algCompatibleMapping"]
+
+[[case]]
+id = "distinct-terms"
+title = "SELECT DISTINCT compares terms, so 1, 01 and 1.0 stay"
+query = "SELECT DISTINCT ?v { VALUES ?v { 1 \"01\"^^xsd:integer 1.0 1 } }"
+columns = ["v"]
+rows = [["1"], ['"01"^^xsd:integer'], ["1.0"]]
+follows = ["query:modDistinct"]
+
+[[case]]
+id = "join-long-integers"
+title = "Integers of more than 64 bits join, and stay apart when their last digits differ"
+data = ':x :p 99999999999999999999, 99999999999999999998 . :y :q 99999999999999999999 .'
+query = "SELECT ?v { :x :p ?v . :y :q ?v }"
+columns = ["v"]
+rows = [["99999999999999999999"]]
+follows = ["query:defn_algCompatibleMapping"]
+
+[[case]]
+id = "str-keeps-the-spelling"
+title = "STR gives the text of a literal as it was written"
+query = "SELECT ?k (STR(?v) AS ?s) { VALUES (?k ?v) { (1 \"01\"^^xsd:integer) (2 1.50) (3 99999999999999999999) (4 \"1\"^^xsd:boolean) (5 \"x\"@en) } }"
+columns = ["k", "s"]
+rows = [["1", '"01"'], ["2", '"1.50"'], ["3", '"99999999999999999999"'], ["4", '"1"'], ["5", '"x"']]
+follows = ["query:func-str"]
+
+[[case]]
+id = "in-by-value"
+title = "IN and NOT IN compare with =, so 1 is in (1.0)"
+query = "SELECT (1 IN (2, 1.0) AS ?a) (1 NOT IN (2, 1.0) AS ?b) (:i IN (:j, :i) AS ?c) {}"
+columns = ["a", "b", "c"]
+rows = [["true", "false", "true"]]
+follows = ["query:func-in", "query:func-not-in"]
+
+[[case]]
+id = "in-nothing"
+title = "Nothing is IN (), and each term is NOT IN ()"
+query = "SELECT ?k (?v IN () AS ?a) (?v NOT IN () AS ?b) { VALUES (?k ?v) { (1 1) (2 :i) (3 \"x\"@en) (4 \"2020-01-01\"^^xsd:date) } }"
+columns = ["k", "a", "b"]
+rows = [["1", "false", "true"], ["2", "false", "true"], ["3", "false", "true"], ["4", "false", "true"]]
+follows = ["query:func-in", "query:func-not-in"]
+
+[[case]]
+id = "condition-numbers-and-texts"
+title = "Zero, NaN and the empty text count as false, and the texts \"0\" and \"false\" count as true"
+query = "SELECT ?k { VALUES (?k ?v) { (1 0) (2 0.0) (3 \"NaN\"^^xsd:double) (4 \"\") (5 \"0\") (6 \"false\") (7 -1) (8 0.1) (9 \"0\"^^xsd:boolean) (10 \"1\"^^xsd:boolean) } FILTER(?v) }"
+columns = ["k"]
+rows = [["5"], ["6"], ["7"], ["8"], ["10"]]
+follows = ["query:ebv"]
+
+[[case]]
+id = "condition-text-with-language"
+title = "A text with a language counts as true, unless it is empty"
+versions = ["1.1"]
+query = "SELECT ?k (IF(?v, \"yes\", \"no\") AS ?a) (!?v AS ?b) { VALUES (?k ?v) { (1 \"a\"@en) (2 \"\"@en) } }"
+columns = ["k", "a", "b"]
+rows = [["1", '"yes"', "false"], ["2", '"no"', "true"]]
+follows = ["query:ebv"]
+
+[[case]]
+id = "condition-number-with-wrong-text"
+title = "A number or boolean with a text that its datatype doesn't have counts as false"
+versions = ["1.1"]
+query = "SELECT ?k (IF(?v, \"yes\", \"no\") AS ?a) { VALUES (?k ?v) { (1 \"abc\"^^xsd:integer) (2 \"abc\"^^xsd:boolean) } }"
+columns = ["k", "a"]
+rows = [["1", '"no"'], ["2", '"no"']]
+follows = ["query:ebv"]
+
+[[case]]
+id = "cast-text-with-spaces"
+title = "A cast to a number leaves out the spaces around it"
+query = "SELECT (xsd:integer(\" 1 \") = 1 AS ?a) (xsd:decimal(\"\\t1.5\\n\") = 1.5 AS ?b) {}"
+columns = ["a", "b"]
+rows = [["true", "true"]]
+follows = ["query:FunctionMapping", "xpath:casting-from-strings"]
+
+[[case]]
+id = "round-half"
+title = "ROUND goes up at a half, so 2.5 becomes 3 and -2.5 becomes -2"
+query = "SELECT (ROUND(2.5) AS ?a) (ROUND(-2.5) AS ?b) (ROUND(3.5) AS ?c) {}"
+columns = ["a", "b", "c"]
+rows = [["3.0", "-2.0", "4.0"]]
+follows = ["query:func-round", "xpath:func-round"]
+
+[[case]]
+id = "decimal-sum"
+title = "Decimals are added exactly, so 0.1 + 0.2 is 0.3"
+query = "SELECT (0.1 + 0.2 = 0.3 AS ?a) (9007199254740992 + 1 AS ?b) {}"
+columns = ["a", "b"]
+rows = [["true", "9007199254740993"]]
+follows = ["query:OperatorMapping", "xpath:func-numeric-add"]
+
+[[case]]
+id = "text-length"
+title = "STRLEN and SUBSTR count characters, also those above 65,535"
+query = "SELECT (STRLEN(\"a\\U0001F600b\") AS ?a) (SUBSTR(\"a\\U0001F600b\", 3) AS ?b) (SUBSTR(\"abc\", 0, 2) AS ?c) {}"
+columns = ["a", "b", "c"]
+rows = [["3", '"b"', '"a"']]
+follows = ["query:func-strlen", "query:func-substr", "xpath:func-substring"]

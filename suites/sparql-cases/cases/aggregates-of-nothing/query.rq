@@ -1,0 +1,16 @@
+# Without rows and without GROUP BY, COUNT, SUM and AVG are 0 and GROUP_CONCAT is the empty text.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#groupby
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggCount
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggSum
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggAvg
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggGroupConcat
+# https://www.w3.org/TR/sparql12-query/#groupby
+# https://www.w3.org/TR/sparql12-query/#defn_aggCount
+# https://www.w3.org/TR/sparql12-query/#defn_aggSum
+# https://www.w3.org/TR/sparql12-query/#defn_aggAvg
+# https://www.w3.org/TR/sparql12-query/#defn_aggGroupConcat
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(?x) AS ?a) (SUM(?x) AS ?b) (AVG(?x) AS ?c) (GROUP_CONCAT(?x) AS ?d) { :absent :p ?x }

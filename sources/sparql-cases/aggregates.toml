@@ -1,0 +1,155 @@
+# Counting, joining texts, and values that come back as they were.
+# Only COUNT leaves out what is unbound, so the other functions are not asked about it: see docs/cases.md.
+
+[[case]]
+id = "count-unbound"
+title = "COUNT(?x) leaves out rows without ?x, and COUNT(*) counts them"
+query = "SELECT (COUNT(?x) AS ?a) (COUNT(*) AS ?b) (COUNT(DISTINCT ?x) AS ?c) (COUNT(DISTINCT *) AS ?d) { VALUES ?x { 1 UNDEF 1 3 } }"
+columns = ["a", "b", "c", "d"]
+rows = [["3", "4", "2", "3"]]
+follows = ["query:defn_aggCount"]
+
+[[case]]
+id = "count-optional"
+title = "COUNT of a variable that OPTIONAL leaves unbound is zero"
+data = ':a a :T ; :n 5, 6 . :b a :T .'
+query = "SELECT ?s (COUNT(?n) AS ?c) { ?s a :T OPTIONAL { ?s :n ?n } } GROUP BY ?s"
+columns = ["s", "c"]
+rows = [[":a", "2"], [":b", "0"]]
+follows = ["query:defn_aggCount", "query:defn_algLeftJoin"]
+
+[[case]]
+id = "count-terms"
+title = "COUNT(DISTINCT ?x) counts terms, so 1, 01 and 1.0 are three"
+query = "SELECT (COUNT(DISTINCT ?x) AS ?c) { VALUES ?x { 1 \"01\"^^xsd:integer 1.0 1 } }"
+columns = ["c"]
+rows = [["3"]]
+follows = ["query:aggregateAlgebra", "query:defn_algDistinct"]
+
+[[case]]
+id = "aggregates-of-nothing"
+title = "Without rows and without GROUP BY, COUNT, SUM and AVG are 0 and GROUP_CONCAT is the empty text"
+query = "SELECT (COUNT(?x) AS ?a) (SUM(?x) AS ?b) (AVG(?x) AS ?c) (GROUP_CONCAT(?x) AS ?d) { :absent :p ?x }"
+columns = ["a", "b", "c", "d"]
+rows = [["0", "0", "0", '""']]
+follows = ["query:groupby", "query:defn_aggCount", "query:defn_aggSum", "query:defn_aggAvg", "query:defn_aggGroupConcat"]
+
+[[case]]
+id = "aggregates-without-groups"
+title = "Without rows and with GROUP BY there is no group, so there is no row"
+query = "SELECT ?s (COUNT(?x) AS ?c) { ?s :absent ?x } GROUP BY ?s"
+columns = ["s", "c"]
+rows = []
+follows = ["query:groupby", "query:defn_algGroup"]
+
+[[case]]
+id = "group-concat-one"
+title = "GROUP_CONCAT of one text is that text, without a separator"
+query = "SELECT (GROUP_CONCAT(?x; SEPARATOR=\",\") AS ?v) { VALUES ?x { \"a\" } }"
+columns = ["v"]
+rows = [['"a"']]
+follows = ["query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-space"
+title = "GROUP_CONCAT puts a space between the texts, and keeps equal ones"
+query = "SELECT (GROUP_CONCAT(?x) AS ?v) { VALUES ?x { \"a\" \"a\" \"a\" } }"
+columns = ["v"]
+rows = [['"a a a"']]
+follows = ["query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-separator"
+title = "GROUP_CONCAT takes a separator of more characters"
+query = "SELECT (GROUP_CONCAT(?x; SEPARATOR=\", \") AS ?v) { VALUES ?x { \"a\" \"a\" } }"
+columns = ["v"]
+rows = [['"a, a"']]
+follows = ["query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-empty-separator"
+title = "GROUP_CONCAT with the empty text as separator puts nothing between the texts"
+query = "SELECT (GROUP_CONCAT(?x; SEPARATOR=\"\") AS ?v) { VALUES ?x { \"a\" \"a\" } }"
+columns = ["v"]
+rows = [['"aa"']]
+follows = ["query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-empty-texts"
+title = "GROUP_CONCAT keeps empty texts, so the separators stay"
+query = "SELECT (GROUP_CONCAT(?x; SEPARATOR=\"|\") AS ?v) { VALUES ?x { \"\" \"\" \"\" } }"
+columns = ["v"]
+rows = [['"||"']]
+follows = ["query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-distinct"
+title = "GROUP_CONCAT(DISTINCT) takes equal texts once"
+query = "SELECT (GROUP_CONCAT(DISTINCT ?x; SEPARATOR=\"|\") AS ?v) { VALUES ?x { \"a\" \"a\" \"a\" } }"
+columns = ["v"]
+rows = [['"a"']]
+follows = ["query:aggregateAlgebra", "query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-any-order"
+title = "GROUP_CONCAT has each text, in any order"
+query = "SELECT (STRLEN(?t) AS ?n) (CONTAINS(?t, \"one\") && CONTAINS(?t, \"three\") AS ?has) { SELECT (GROUP_CONCAT(?x; SEPARATOR=\"--\") AS ?t) { VALUES ?x { \"one\" \"three\" \"one\" } } }"
+columns = ["n", "has"]
+rows = [["15", "true"]]
+follows = ["query:defn_aggGroupConcat"]
+
+[[case]]
+id = "group-concat-of-str"
+title = "GROUP_CONCAT(STR(?x)) joins the texts of numbers as they were written"
+query = "SELECT (GROUP_CONCAT(STR(?x)) AS ?v) { VALUES ?x { \"01.50\"^^xsd:decimal \"01.50\"^^xsd:decimal } }"
+columns = ["v"]
+rows = [['"01.50 01.50"']]
+follows = ["query:defn_aggGroupConcat", "query:func-str"]
+
+[[case]]
+id = "min-max-sample-keep-the-term"
+title = "MIN, MAX and SAMPLE give a term of the group back, with its spelling and datatype"
+query = "SELECT ?k (MIN(?x) AS ?a) (MAX(?x) AS ?b) (SAMPLE(?x) AS ?c) { VALUES (?k ?x) { (1 \"01\"^^xsd:integer) (2 \"1\"^^xsd:long) (3 \"1.0\"^^xsd:decimal) } } GROUP BY ?k"
+columns = ["k", "a", "b", "c"]
+rows = [["1", '"01"^^xsd:integer', '"01"^^xsd:integer', '"01"^^xsd:integer'], ["2", '"1"^^xsd:long', '"1"^^xsd:long', '"1"^^xsd:long'], ["3", '"1.0"^^xsd:decimal', '"1.0"^^xsd:decimal', '"1.0"^^xsd:decimal']]
+follows = ["query:defn_aggMin", "query:defn_aggMax", "query:defn_aggSample"]
+
+[[case]]
+id = "min-max-booleans"
+title = "MIN of false and true is false, and MAX is true"
+query = "SELECT (MIN(?x) AS ?a) (MAX(?x) AS ?b) { VALUES ?x { true false true } }"
+columns = ["a", "b"]
+rows = [["false", "true"]]
+follows = ["query:defn_aggMin", "query:defn_aggMax", "query:modOrderBy"]
+
+[[case]]
+id = "min-max-kinds"
+title = "MIN and MAX use the order of ORDER BY, so an IRI is less than a number"
+query = "SELECT (MIN(?x) AS ?a) (MAX(?x) AS ?b) { VALUES ?x { 1 :i } }"
+columns = ["a", "b"]
+rows = [[":i", "1"]]
+follows = ["query:defn_aggMin", "query:defn_aggMax", "query:modOrderBy"]
+
+[[case]]
+id = "min-max-exact-integers"
+title = "MIN and MAX tell integers apart that are the same as doubles"
+query = "SELECT (MIN(?x) AS ?a) (MAX(?x) AS ?b) { VALUES ?x { 9007199254740993 9007199254740992 } }"
+columns = ["a", "b"]
+rows = [["9007199254740992", "9007199254740993"]]
+follows = ["query:defn_aggMin", "query:defn_aggMax", "query:OperatorMapping"]
+
+[[case]]
+id = "sum-exact-integers"
+title = "SUM of integers is exact, also above 2 to the power 53"
+query = "SELECT (SUM(?x) AS ?a) { VALUES ?x { 9007199254740992 1 } }"
+columns = ["a"]
+rows = [["9007199254740993"]]
+follows = ["query:defn_aggSum", "xpath:func-numeric-add"]
+
+[[case]]
+id = "sum-distinct-terms"
+title = "SUM(DISTINCT) takes equal terms once, and 01 is another term than 1"
+query = "SELECT (SUM(DISTINCT ?x) AS ?a) { VALUES ?x { 1 1 \"01\"^^xsd:integer 4 4 } }"
+columns = ["a"]
+rows = [["6"]]
+follows = ["query:aggregateAlgebra", "query:defn_algDistinct", "query:defn_aggSum"]

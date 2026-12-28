@@ -1,0 +1,10 @@
+# Nothing is IN (), and each term is NOT IN ().
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-in
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-not-in
+# https://www.w3.org/TR/sparql12-query/#func-in
+# https://www.w3.org/TR/sparql12-query/#func-not-in
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?k (?v IN () AS ?a) (?v NOT IN () AS ?b) { VALUES (?k ?v) { (1 1) (2 :i) (3 "x"@en) (4 "2020-01-01"^^xsd:date) } }

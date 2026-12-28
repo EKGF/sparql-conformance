@@ -1,0 +1,72 @@
+# REGEX and REPLACE use the patterns of XPath, and not those of a programming language. `asks` has the arguments of REGEX.
+# The suite shacl-cases of shacl-conformance has more patterns.
+
+[[case]]
+id = "regex-end"
+title = "$ is the end of the text, and not the place before a last line end, unless the flag m is there"
+asks = [['"a\n"', '^a$', "", false], ['"a"', '^a$', "", true], ['"b\na"', '^a$', "", false], ['"b\na"', '^a$', "m", true]]
+follows = ["query:func-regex", "xpath:regex-syntax", "xpath:flags"]
+
+[[case]]
+id = "regex-dot"
+title = "The dot doesn't match a line end, unless the flag s is there"
+asks = [['"a\nb"', '^a.b$', "", false], ['"a\nb"', '^a.b$', "s", true], ['"a-b"', '^a.b$', "", true]]
+follows = ["query:func-regex", "xpath:flags"]
+
+[[case]]
+id = "regex-subtraction"
+title = "[a-z-[aeiou]] is a letter without the vowels"
+asks = [['"b"', '^[a-z-[aeiou]]$', "", true], ['"e"', '^[a-z-[aeiou]]$', "", false], ['"-"', '^[a-z-[aeiou]]$', "", false]]
+follows = ["query:func-regex", "xpath:regex-syntax", "xsd:charcter-classes"]
+
+[[case]]
+id = "regex-word"
+title = "\\w has all characters except punctuation, separators and others: it has + and not _"
+asks = [['"+"', '^\w$', "", true], ['"_"', '^\w$', "", false], ['"é"', '^\w$', "", true], ['"_"', '^\W$', "", true]]
+follows = ["query:func-regex", "xpath:regex-syntax", "xsd:charcter-classes"]
+
+[[case]]
+id = "regex-digit"
+title = "\\d has the digits of all scripts"
+asks = [['"7"', '^\d$', "", true], ['"٣"', '^\d$', "", true], ['"x"', '^\d$', "", false]]
+follows = ["query:func-regex", "xpath:regex-syntax", "xsd:charcter-classes"]
+
+[[case]]
+id = "regex-name"
+title = "\\i is a character that can start a name in XML, and \\c one that can be in it"
+asks = [['"a-1"', '^\i\c*$', "", true], ['"1a"', '^\i\c*$', "", false], ['"_"', '^\i$', "", true]]
+follows = ["query:func-regex", "xpath:regex-syntax", "xsd:charcter-classes"]
+
+[[case]]
+id = "regex-category"
+title = "\\p{Lu} is a capital letter of any script, and \\p{IsBasicLatin} a character of a block"
+asks = [['"É"', '^\p{Lu}$', "", true], ['"é"', '^\p{Lu}$', "", false], ['"a"', '^\p{IsBasicLatin}$', "", true], ['"é"', '^\p{IsBasicLatin}$', "", false]]
+follows = ["query:func-regex", "xpath:regex-syntax", "xsd:charcter-classes"]
+
+[[case]]
+id = "regex-flags-x-i"
+title = "With the flag x spaces in the pattern don't count, and with i the case doesn't"
+asks = [['"ab"', '^a b$', "x", true], ['"ab"', '^a b$', "", false], ['"AB"', '^ab$', "i", true], ['"AB"', '^ab$', "", false], ['"AB"', '^a b$', "xi", true]]
+follows = ["query:func-regex", "xpath:flags"]
+
+[[case]]
+id = "regex-part"
+title = "REGEX finds a match anywhere in the text"
+asks = [['"abc"', 'b', "", true], ['"abc"', '^b', "", false], ['""', '^$', "", true]]
+follows = ["query:func-regex", "xpath:regex-syntax"]
+
+[[case]]
+id = "replace-groups"
+title = "REPLACE puts in what the groups found, with $1 and $2"
+query = "SELECT (REPLACE(\"ab-cd\", \"([a-z])([a-z])\", \"$2$1\") AS ?a) (REPLACE(\"aaaa\", \"a+?\", \"b\") AS ?b) {}"
+columns = ["a", "b"]
+rows = [['"ba-dc"', '"bbbb"']]
+follows = ["query:func-replace", "xpath:func-replace"]
+
+[[case]]
+id = "replace-with-signs"
+title = "In the new text of REPLACE, \\$ is a dollar sign and \\\\ a backslash"
+query = "SELECT (REPLACE(\"5 E\", \"E\", \"\\\\$\") AS ?a) (REPLACE(\"a/b\", \"/\", \"\\\\\\\\\") AS ?b) {}"
+columns = ["a", "b"]
+rows = [['"5 $"', '"a\\b"']]
+follows = ["query:func-replace", "xpath:func-replace"]

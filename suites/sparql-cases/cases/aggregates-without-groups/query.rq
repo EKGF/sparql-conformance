@@ -1,0 +1,10 @@
+# Without rows and with GROUP BY there is no group, so there is no row.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#groupby
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_algGroup
+# https://www.w3.org/TR/sparql12-query/#groupby
+# https://www.w3.org/TR/sparql12-query/#defn_algGroup
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?s (COUNT(?x) AS ?c) { ?s :absent ?x } GROUP BY ?s

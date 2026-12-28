@@ -1,0 +1,10 @@
+# The second condition of ORDER BY decides when the first says that two rows are equal, and 1 equals 1.0.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#modOrderBy
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#func-numeric-equal
+# https://www.w3.org/TR/sparql12-query/#modOrderBy
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-numeric-equal
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?a ?b { VALUES (?a ?b) { (1 1) (1.0 3) (0 9) (1 2) } } ORDER BY ?a DESC(?b)

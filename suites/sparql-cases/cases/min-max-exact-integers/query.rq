@@ -1,0 +1,12 @@
+# MIN and MAX tell integers apart that are the same as doubles.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggMin
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggMax
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#OperatorMapping
+# https://www.w3.org/TR/sparql12-query/#defn_aggMin
+# https://www.w3.org/TR/sparql12-query/#defn_aggMax
+# https://www.w3.org/TR/sparql12-query/#OperatorMapping
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (MIN(?x) AS ?a) (MAX(?x) AS ?b) { VALUES ?x { 9007199254740993 9007199254740992 } }

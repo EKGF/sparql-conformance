@@ -1,0 +1,12 @@
+# MIN, MAX and SAMPLE give a term of the group back, with its spelling and datatype.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggMin
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggMax
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggSample
+# https://www.w3.org/TR/sparql12-query/#defn_aggMin
+# https://www.w3.org/TR/sparql12-query/#defn_aggMax
+# https://www.w3.org/TR/sparql12-query/#defn_aggSample
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?k (MIN(?x) AS ?a) (MAX(?x) AS ?b) (SAMPLE(?x) AS ?c) { VALUES (?k ?x) { (1 "01"^^xsd:integer) (2 "1"^^xsd:long) (3 "1.0"^^xsd:decimal) } } GROUP BY ?k

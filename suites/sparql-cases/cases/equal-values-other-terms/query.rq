@@ -1,0 +1,10 @@
+# Another spelling of a number is equal for = and is not the same term for a join.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#OperatorMapping
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_algCompatibleMapping
+# https://www.w3.org/TR/sparql12-query/#OperatorMapping
+# https://www.w3.org/TR/sparql12-query/#defn_algCompatibleMapping
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?v ?w ?j { :x :p ?v . :y :q ?w FILTER(?v = ?w) OPTIONAL { :y :q ?v BIND(1 AS ?j) } }

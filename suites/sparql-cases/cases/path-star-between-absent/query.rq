@@ -1,0 +1,8 @@
+# A path with * goes from a term to itself, also when the term is not in the data.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_evalZeroOrMorePath
+# https://www.w3.org/TR/sparql12-query/#defn_evalZeroOrMorePath
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+ASK { :absent :p* :absent }

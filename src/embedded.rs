@@ -4,6 +4,10 @@ use std::borrow::Cow;
 
 include!(concat!(env!("OUT_DIR"), "/suites.rs"));
 
+pub(crate) fn sparql_cases(path: &str) -> Option<Cow<'static, [u8]>> {
+    find(&SPARQL_CASES, path)
+}
+
 pub(crate) fn w3c_sparql10(path: &str) -> Option<Cow<'static, [u8]>> {
     find(&W3C_SPARQL10, path)
 }

@@ -12,12 +12,13 @@ can test a product.
 
 | Suite | What it has |
 | --- | --- |
+| `sparql-cases` | 119 [cases of our own](cases.md) for SPARQL 1.1 and 1.2 |
 | `w3c-sparql10` | 484 tests for SPARQL 1.0, over RDF 1.1 |
 | `w3c-sparql11` | 601 tests for SPARQL 1.1 |
 | `w3c-sparql12` | 271 tests for the drafts of SPARQL 1.2 |
 | `w3c-sparql12-rl` | 394 tests for the draft of SPARQL 1.2 RL, a language for rules |
 
-All of them come from [the W3C](w3c.md). The drafts still change, and their tests with them.
+The others come from [the W3C](w3c.md). The drafts still change, and their tests with them.
 [The numbers](numbers.md) show each part, and why some tests are not here.
 
 ## Two sorts of questions

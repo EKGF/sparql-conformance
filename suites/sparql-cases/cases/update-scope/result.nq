@@ -1,0 +1,4 @@
+<http://example.org/x> <http://example.org/bound> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://example.org/x> <http://example.org/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/x> <http://example.org/q> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/x> <http://example.org/q> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .

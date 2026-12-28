@@ -1,0 +1,95 @@
+# What is in the dataset after an update. No graph is empty in the end, because a store may forget an empty graph.
+
+[data]
+default = ':x :q 1, 2, 3 .'
+
+[[case]]
+id = "update-pattern-once"
+title = "WHERE is evaluated once, before something changes"
+data = ':a :p 1 . :b :p 2 . :c :p 3 .'
+update = "DELETE { ?s :p ?o } INSERT { ?s :p ?n } WHERE { ?s :p ?o BIND(?o + 1 AS ?n) }"
+after = ':a :p 2 . :b :p 3 . :c :p 4 .'
+follows = ["update:deleteInsert"]
+
+[[case]]
+id = "update-delete-first"
+title = "DELETE goes before INSERT, so a triple that both name is there in the end"
+data = ':a :p 1 . :b :p 2 .'
+update = "DELETE { ?s :p ?o } INSERT { ?s :p ?o } WHERE { ?s :p ?o }"
+after = ':a :p 1 . :b :p 2 .'
+follows = ["update:deleteInsert"]
+
+[[case]]
+id = "update-next-operation"
+title = "An operation sees what the one before it changed"
+data = ':a :p 1 .'
+update = "INSERT { ?s :q ?o } WHERE { ?s :p ?o } ; INSERT { ?s :r ?o } WHERE { ?s :q ?o }"
+after = ':a :p 1 ; :q 1 ; :r 1 .'
+follows = ["update:updateLanguage"]
+
+[[case]]
+id = "update-unbound"
+title = "INSERT leaves out a triple with an unbound variable, and keeps the others of the row"
+data = ':a a :T ; :n 1 . :b a :T .'
+update = "INSERT { ?s :seen true . ?s :m ?n } WHERE { ?s a :T OPTIONAL { ?s :n ?n } }"
+after = ':a a :T ; :n 1 ; :m 1 ; :seen true . :b a :T ; :seen true .'
+follows = ["update:insert"]
+
+[[case]]
+id = "update-literal-as-subject"
+title = "INSERT leaves out a triple with a literal as subject"
+data = ':a :p 1 . :b :p :c .'
+update = "INSERT { ?o :of ?s } WHERE { ?s :p ?o }"
+after = ':a :p 1 . :b :p :c . :c :of :b .'
+follows = ["update:insert"]
+
+[[case]]
+id = "update-blank-nodes"
+title = "A blank node in INSERT is a new one for each row"
+data = ':a :p 1 . :b :p 1 .'
+update = "INSERT { ?s :has _:n . _:n :value ?o } WHERE { ?s :p ?o }"
+after = ':a :p 1 ; :has [ :value 1 ] . :b :p 1 ; :has [ :value 1 ] .'
+follows = ["update:insert", "query:templatesWithBNodes"]
+
+[[case]]
+id = "update-scope"
+title = "A group in WHERE of an update doesn't see the variables around it"
+update = "INSERT { :x :bound ?z } WHERE { :x :q ?v . { BIND(BOUND(?v) AS ?z) } }"
+after = ':x :q 1, 2, 3 ; :bound false .'
+follows = ["update:deleteInsert", "query:defn_evalJoin", "query:func-bound"]
+
+[[case]]
+id = "update-count-per-graph"
+title = "GRAPH ?g with a subquery in WHERE counts for each graph"
+graphs = { g1 = ':a :p 1 .', g2 = ':a :p 1 . :b :p 2 .' }
+update = "INSERT { ?g :size ?n } WHERE { GRAPH ?g { SELECT (COUNT(*) AS ?n) { ?s :p ?o } } }"
+after = ':x :q 1, 2, 3 . :g1 :size 1 . :g2 :size 2 .'
+after_graphs = { g1 = ':a :p 1 .', g2 = ':a :p 1 . :b :p 2 .' }
+follows = ["update:deleteInsert", "query:defn_evalGraph"]
+
+[[case]]
+id = "update-minus-in-graph"
+title = "?g in MINUS inside GRAPH ?g removes no row, so DELETE deletes them all"
+graphs = { g1 = ':a :p 1 ; :q :g1 .', g2 = ':a :p 1 . :b :p 2 ; :r 3 .' }
+update = "DELETE { GRAPH ?g { ?s :p ?o } } WHERE { GRAPH ?g { ?s :p ?o MINUS { ?x :q ?g } } }"
+after = ':x :q 1, 2, 3 .'
+after_graphs = { g1 = ':a :q :g1 .', g2 = ':b :r 3 .' }
+follows = ["update:deleteInsert", "query:defn_evalGraph", "query:defn_algMinus"]
+
+[[case]]
+id = "update-with"
+title = "WITH names the graph for the template and for WHERE"
+graphs = { g1 = ':a :p 1 .', g2 = ':b :p 2 .' }
+update = "WITH :g1 INSERT { ?s :q ?o } WHERE { ?s :p ?o }"
+after = ':x :q 1, 2, 3 .'
+after_graphs = { g1 = ':a :p 1 ; :q 1 .', g2 = ':b :p 2 .' }
+follows = ["update:deleteInsert"]
+
+[[case]]
+id = "update-with-using"
+title = "USING takes the place of WITH for WHERE, and WITH still names the graph for the template"
+graphs = { g1 = ':a :p 1 .', g2 = ':b :p 2 .' }
+update = "WITH :g1 INSERT { ?s :q ?o } USING :g2 WHERE { ?s :p ?o }"
+after = ':x :q 1, 2, 3 .'
+after_graphs = { g1 = ':a :p 1 . :b :q 2 .', g2 = ':b :p 2 .' }
+follows = ["update:deleteInsert"]

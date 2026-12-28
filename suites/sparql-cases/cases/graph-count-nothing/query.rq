@@ -1,0 +1,10 @@
+# A graph without a match counts zero.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_evalGraph
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#groupby
+# https://www.w3.org/TR/sparql12-query/#defn_evalGraph
+# https://www.w3.org/TR/sparql12-query/#groupby
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?g ?n { GRAPH ?g { SELECT (COUNT(*) AS ?n) { :c :p ?o } } }

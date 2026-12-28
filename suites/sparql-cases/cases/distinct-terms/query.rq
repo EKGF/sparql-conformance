@@ -1,0 +1,8 @@
+# SELECT DISTINCT compares terms, so 1, 01 and 1.0 stay.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#modDistinct
+# https://www.w3.org/TR/sparql12-query/#modDistinct
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?v { VALUES ?v { 1 "01"^^xsd:integer 1.0 1 } }

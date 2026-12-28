@@ -1,0 +1,84 @@
+# Paths of any length, including none.
+
+[data]
+numbers = ':x :p 1, 2 ; :q 3 .'
+
+[[case]]
+id = "path-star-from-absent"
+title = "A term that is not in the data reaches itself with *"
+use = "numbers"
+query = "SELECT ?o { :absent :p* ?o }"
+columns = ["o"]
+rows = [[":absent"]]
+follows = ["query:defn_evalZeroOrMorePath", "query:defn_evalALP_1"]
+
+[[case]]
+id = "path-star-to-absent"
+title = "A term that is not in the data is reached from itself with *"
+use = "numbers"
+query = "SELECT ?s { ?s :p* :absent }"
+columns = ["s"]
+rows = [[":absent"]]
+follows = ["query:defn_evalZeroOrMorePath", "query:defn_evalALP_1"]
+
+[[case]]
+id = "path-optional-from-absent"
+title = "A term that is not in the data reaches itself with ?"
+use = "numbers"
+query = "SELECT ?o { :absent :p? ?o }"
+columns = ["o"]
+rows = [[":absent"]]
+follows = ["query:defn_evalPP_ZeroOrOnePath"]
+
+[[case]]
+id = "path-optional-to-absent"
+title = "A term that is not in the data is reached from itself with ?"
+use = "numbers"
+query = "SELECT ?s { ?s :p? :absent }"
+columns = ["s"]
+rows = [[":absent"]]
+follows = ["query:defn_evalPP_ZeroOrOnePath"]
+
+[[case]]
+id = "path-alternative-from-absent"
+title = "A term that is not in the data reaches itself with a choice of paths and *"
+use = "numbers"
+query = "SELECT ?o { :absent (:p|:q)* ?o }"
+columns = ["o"]
+rows = [[":absent"]]
+follows = ["query:defn_evalZeroOrMorePath", "query:defn_evalALP_1"]
+
+[[case]]
+id = "path-inverse-from-absent"
+title = "A term that is not in the data reaches itself with a path backwards and *"
+use = "numbers"
+query = "SELECT ?o { :absent (^:p)* ?o }"
+columns = ["o"]
+rows = [[":absent"]]
+follows = ["query:defn_evalZeroOrMorePath", "query:defn_evalALP_1"]
+
+[[case]]
+id = "path-star-between-absent"
+title = "A path with * goes from a term to itself, also when the term is not in the data"
+use = "numbers"
+query = "ASK { :absent :p* :absent }"
+boolean = true
+follows = ["query:defn_evalZeroOrMorePath"]
+
+[[case]]
+id = "path-plus-from-absent"
+title = "A term that is not in the data reaches nothing with +"
+use = "numbers"
+query = "SELECT ?o { :absent :p+ ?o }"
+columns = ["o"]
+rows = []
+follows = ["query:defn_evalOneOrMorePath"]
+
+[[case]]
+id = "path-star-from-variable"
+title = "With a variable at each end, * starts from the nodes of the data only"
+use = "numbers"
+query = "SELECT ?s ?o { ?s :p* ?o }"
+columns = ["s", "o"]
+rows = [[":x", ":x"], [":x", "1"], [":x", "2"], ["1", "1"], ["2", "2"], ["3", "3"]]
+follows = ["query:defn_evalZeroOrMorePath"]

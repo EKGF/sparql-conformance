@@ -1,0 +1,8 @@
+# Zero, NaN and the empty text count as false, and the texts "0" and "false" count as true.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#ebv
+# https://www.w3.org/TR/sparql12-query/#ebv
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?k { VALUES (?k ?v) { (1 0) (2 0.0) (3 "NaN"^^xsd:double) (4 "") (5 "0") (6 "false") (7 -1) (8 0.1) (9 "0"^^xsd:boolean) (10 "1"^^xsd:boolean) } FILTER(?v) }

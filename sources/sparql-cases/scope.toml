@@ -1,0 +1,189 @@
+# Which variables does a part of a query see? The inner parts are evaluated first, and their rows are joined with the others.
+
+[data]
+numbers = ':x :p 1, 2, 3, 4 ; :q 1, 2, 3 .'
+
+[[case]]
+id = "scope-bind-in-group"
+title = "BIND in a group of its own doesn't see a variable of the group around it"
+use = "numbers"
+query = "SELECT ?v ?z { :x :q ?v . { BIND(BOUND(?v) AS ?z) } }"
+columns = ["v", "z"]
+rows = [["1", "false"], ["2", "false"], ["3", "false"]]
+follows = ["query:sparqlTranslateGraphPatterns", "query:defn_evalJoin", "query:func-bound"]
+
+[[case]]
+id = "scope-filter-in-group"
+title = "FILTER in a group of its own doesn't see a variable of the group around it"
+use = "numbers"
+query = "SELECT ?v ?w { :x :q ?v . { :x :p ?w FILTER(BOUND(?v)) } }"
+columns = ["v", "w"]
+rows = []
+follows = ["query:scopeFilters", "query:defn_evalJoin", "query:func-bound"]
+
+[[case]]
+id = "scope-same-name-in-group"
+title = "A group that finds a variable itself has its own values for it, and the join keeps the same ones"
+use = "numbers"
+query = "SELECT ?v ?z { :x :q ?v . { :x :p ?v BIND(?v + 1 AS ?z) } }"
+columns = ["v", "z"]
+rows = [["1", "2"], ["2", "3"], ["3", "4"]]
+follows = ["query:defn_evalJoin", "query:defn_algJoin"]
+
+[[case]]
+id = "scope-other-name-in-group"
+title = "Rows with different values for a variable don't join"
+use = "numbers"
+query = "SELECT ?v ?w { :x :q ?v . { :x :p ?w BIND(?w AS ?v) } }"
+columns = ["v", "w"]
+rows = [["1", "1"], ["2", "2"], ["3", "3"]]
+follows = ["query:defn_algCompatibleMapping", "query:defn_algJoin"]
+
+[[case]]
+id = "scope-optional-condition"
+title = "FILTER directly in OPTIONAL sees the variables before OPTIONAL"
+use = "numbers"
+query = "SELECT ?v ?w { :x :q ?v OPTIONAL { :x :p ?w FILTER(?w = ?v + 2) } }"
+columns = ["v", "w"]
+rows = [["1", "3"], ["2", "4"], ["3", ""]]
+follows = ["query:OptionalAndConstraints", "query:defn_algLeftJoin"]
+
+[[case]]
+id = "scope-group-in-optional"
+title = "FILTER in a group in OPTIONAL doesn't see the variables before OPTIONAL"
+use = "numbers"
+query = "SELECT ?v ?w { :x :q ?v OPTIONAL { { :x :p ?w FILTER(BOUND(?v)) } } }"
+columns = ["v", "w"]
+rows = [["1", ""], ["2", ""], ["3", ""]]
+follows = ["query:sparqlTranslateGraphPatterns", "query:defn_evalLeftJoin", "query:func-bound"]
+
+[[case]]
+id = "scope-optional-in-group"
+title = "OPTIONAL in a group sees that group and not the one around it"
+use = "numbers"
+query = "SELECT ?v ?w ?u { :x :q ?v . { :x :q ?w FILTER(?w = 1) OPTIONAL { :x :p ?u FILTER(BOUND(?v)) } } }"
+columns = ["v", "w", "u"]
+rows = [["1", "1", ""], ["2", "1", ""], ["3", "1", ""]]
+follows = ["query:defn_evalLeftJoin", "query:defn_evalJoin", "query:func-bound"]
+
+[[case]]
+id = "scope-subquery-from-outside"
+title = "A subquery doesn't see the variables of the query around it"
+use = "numbers"
+query = "SELECT ?v ?n { :x :q ?v . { SELECT (COUNT(?w) AS ?n) { :x :p ?w FILTER(BOUND(?v)) } } }"
+columns = ["v", "n"]
+rows = [["1", "0"], ["2", "0"], ["3", "0"]]
+follows = ["query:subqueries", "query:groupby", "query:defn_aggCount"]
+
+[[case]]
+id = "scope-subquery-hides"
+title = "A variable that a subquery doesn't select is another variable outside"
+use = "numbers"
+query = "SELECT ?v ?w { :x :q ?v . { SELECT ?w { :x :p ?w . :x :q ?v FILTER(?v = 1 && ?w > 3) } } }"
+columns = ["v", "w"]
+rows = [["1", "4"], ["2", "4"], ["3", "4"]]
+follows = ["query:subqueries", "query:variableScope"]
+
+[[case]]
+id = "scope-subquery-limit"
+title = "LIMIT in a subquery counts its own rows, before the join"
+use = "numbers"
+query = "SELECT ?v { :x :q ?v . { SELECT ?v { :x :p ?v } ORDER BY DESC(?v) LIMIT 2 } }"
+columns = ["v"]
+rows = [["3"]]
+follows = ["query:subqueries", "query:defn_algSlice"]
+
+[[case]]
+id = "scope-subquery-duplicates"
+title = "A row that a subquery gives twice joins twice"
+data = ':x :q 1, 2 . :a :r 5 . :b :r 5 .'
+query = "SELECT ?v ?t { :x :q ?v . { SELECT ?t { ?s :r ?t } } }"
+columns = ["v", "t"]
+rows = [["1", "5"], ["1", "5"], ["2", "5"], ["2", "5"]]
+follows = ["query:defn_algProjection", "query:defn_algJoin"]
+
+[[case]]
+id = "scope-exists"
+title = "FILTER in EXISTS sees the row that EXISTS is asked for"
+use = "numbers"
+query = "SELECT ?v { :x :q ?v FILTER EXISTS { :x :p ?w FILTER(?w = ?v + 3) } }"
+columns = ["v"]
+rows = [["1"]]
+follows = ["query:func-filter-exists"]
+
+[[case]]
+id = "scope-not-exists"
+title = "FILTER in NOT EXISTS sees the row that NOT EXISTS is asked for"
+use = "numbers"
+query = "SELECT ?v { :x :q ?v FILTER NOT EXISTS { :x :p ?w FILTER(?w = ?v + 3) } }"
+columns = ["v"]
+rows = [["2"], ["3"]]
+follows = ["query:func-filter-exists"]
+
+[[case]]
+id = "scope-values-optional"
+title = "A row of VALUES stays when OPTIONAL finds nothing for it"
+query = "SELECT ?s ?o { VALUES ?s { :a :absent } OPTIONAL { ?s :r ?o } }"
+data = ':a :r 1 .'
+columns = ["s", "o"]
+rows = [[":a", "1"], [":absent", ""]]
+follows = ["query:inline-data", "query:defn_algLeftJoin"]
+
+[[case]]
+id = "select-earlier-expression"
+title = "An expression in SELECT can use the one before it"
+use = "numbers"
+query = "SELECT ?v (?v + 1 AS ?a) (?a * 2 AS ?b) { :x :q ?v }"
+columns = ["v", "a", "b"]
+rows = [["1", "2", "4"], ["2", "3", "6"], ["3", "4", "8"]]
+follows = ["query:selectExpressions"]
+
+[[case]]
+id = "select-boolean-in-capitals"
+title = "Keywords have no case, so TRUE and False are booleans"
+query = "SELECT (TRUE AS ?a) (False AS ?b) {}"
+columns = ["a", "b"]
+rows = [["true", "false"]]
+follows = ["query:sparqlGrammar"]
+
+[[case]]
+id = "ask-group-having"
+title = "ASK can have GROUP BY and HAVING"
+use = "numbers"
+query = "ASK { ?s ?p ?o } GROUP BY ?s HAVING(COUNT(*) = 7)"
+boolean = true
+follows = ["query:rAskQuery", "query:sparqlGroupAggregate"]
+
+[[case]]
+id = "ask-group-having-nothing"
+title = "ASK says false when HAVING removes each group"
+use = "numbers"
+query = "ASK { ?s ?p ?o } GROUP BY ?s HAVING(COUNT(*) > 7)"
+boolean = false
+follows = ["query:rAskQuery", "query:sparqlGroupAggregate"]
+
+[[case]]
+id = "construct-group-values"
+title = "CONSTRUCT can have GROUP BY, and VALUES at the end joins with its groups"
+use = "numbers"
+query = "CONSTRUCT { ?s :rank ?rank } WHERE { ?s ?p ?o } GROUP BY ?s VALUES (?s ?rank) { (:x 1) (:y 2) }"
+facts = ':x :rank 1 .'
+follows = ["query:rConstructQuery", "query:sparqlAlgebraFinalValues"]
+
+[[case]]
+id = "bnode-with-label"
+title = "BNODE with a text gives one node for the same text in a row, and others in the next row"
+use = "numbers"
+query = "SELECT (BNODE(\"a\") AS ?a) (BNODE(\"a\") AS ?same) (BNODE(\"b\") AS ?b) { :x :q ?v FILTER(?v < 3) }"
+columns = ["a", "same", "b"]
+rows = [["_:a1", "_:a1", "_:b1"], ["_:a2", "_:a2", "_:b2"]]
+follows = ["query:func-bnode"]
+
+[[case]]
+id = "bnode-without-label"
+title = "BNODE without a text gives another node at each call"
+use = "numbers"
+query = "SELECT (BNODE() AS ?a) (BNODE() AS ?b) { :x :q ?v FILTER(?v < 3) }"
+columns = ["a", "b"]
+rows = [["_:a1", "_:b1"], ["_:a2", "_:b2"]]
+follows = ["query:func-bnode"]

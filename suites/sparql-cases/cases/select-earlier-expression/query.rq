@@ -1,0 +1,8 @@
+# An expression in SELECT can use the one before it.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#selectExpressions
+# https://www.w3.org/TR/sparql12-query/#selectExpressions
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?v (?v + 1 AS ?a) (?a * 2 AS ?b) { :x :q ?v }

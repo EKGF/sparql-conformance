@@ -1,0 +1,12 @@
+# A subquery doesn't see the variables of the query around it.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#subqueries
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#groupby
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggCount
+# https://www.w3.org/TR/sparql12-query/#subqueries
+# https://www.w3.org/TR/sparql12-query/#groupby
+# https://www.w3.org/TR/sparql12-query/#defn_aggCount
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?v ?n { :x :q ?v . { SELECT (COUNT(?w) AS ?n) { :x :p ?w FILTER(BOUND(?v)) } } }

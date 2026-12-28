@@ -22,6 +22,7 @@ Do not edit the files in `suites/`. Programs write them:
 | Command | What it does |
 | --- | --- |
 | `uv run scripts/update_w3c.py <clone of w3c/rdf-tests> <clone of w3c/data-shapes>` | Writes the four suites and `docs/numbers.md`, from the commits in `sources/w3c.toml`. With `--check` it changes nothing, and fails if something differs. Each time it also proves that every file is a copy and that no test is lost |
+| `uv run scripts/write_cases.py` | Writes `sparql-cases` from the files in `sources/sparql-cases`. With `--check` it changes nothing, and fails if something differs |
 | `uv run scripts/check_expected.py` | Do the expected results hold together? |
 
 ## Rules

@@ -1,0 +1,8 @@
+# BNODE without a text gives another node at each call.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-bnode
+# https://www.w3.org/TR/sparql12-query/#func-bnode
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (BNODE() AS ?a) (BNODE() AS ?b) { :x :q ?v FILTER(?v < 3) }

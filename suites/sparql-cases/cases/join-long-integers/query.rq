@@ -1,0 +1,8 @@
+# Integers of more than 64 bits join, and stay apart when their last digits differ.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_algCompatibleMapping
+# https://www.w3.org/TR/sparql12-query/#defn_algCompatibleMapping
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?v { :x :p ?v . :y :q ?v }

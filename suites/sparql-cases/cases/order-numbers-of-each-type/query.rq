@@ -1,0 +1,10 @@
+# ORDER BY compares numbers by value, also when their types differ.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#modOrderBy
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#operandDataTypes
+# https://www.w3.org/TR/sparql12-query/#modOrderBy
+# https://www.w3.org/TR/sparql12-query/#operandDataTypes
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?v { VALUES ?v { 10 "2.5"^^xsd:double "-3"^^xsd:byte 9 1.5 "9.5"^^xsd:float "3"^^xsd:unsignedLong } } ORDER BY ?v

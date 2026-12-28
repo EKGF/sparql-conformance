@@ -1,0 +1,5 @@
+<http://example.org/g1> <http://example.org/size> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/g2> <http://example.org/size> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/x> <http://example.org/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/x> <http://example.org/q> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/x> <http://example.org/q> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .

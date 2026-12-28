@@ -87,6 +87,22 @@ async fn is_whole(suite: &SparqlSuite, folder: &str, cases: usize) {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn the_suite_sparql_cases_is_whole() {
+    let suite = SparqlSuite::sparql_cases().unwrap();
+    is_whole(&suite, "sparql-cases", 119).await;
+    let expected: [(Part, &[(&str, usize)]); 5] = [
+        (Part::Query11, &[("query", 108)]),
+        (Part::Update11, &[("update", 11)]),
+        (Part::QueryBasic12, &[("query", 106)]),
+        (Part::Query12, &[("query", 106)]),
+        (Part::Update12, &[("update", 11)]),
+    ];
+    for (part, numbers) in expected {
+        has(&suite, part, numbers).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn the_suite_w3c_sparql10_is_whole() {
     let suite = SparqlSuite::w3c_sparql10().unwrap();
     is_whole(&suite, "w3c-sparql10", 484).await;

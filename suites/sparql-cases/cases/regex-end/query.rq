@@ -1,0 +1,17 @@
+# $ is the end of the text, and not the place before a last line end, unless the flag m is there.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-regex
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#regex-syntax
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#flags
+# https://www.w3.org/TR/sparql12-query/#func-regex
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#regex-syntax
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#flags
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+  (REGEX("a\n", "^a$") AS ?v1)
+  (REGEX("a", "^a$") AS ?v2)
+  (REGEX("b\na", "^a$") AS ?v3)
+  (REGEX("b\na", "^a$", "m") AS ?v4)
+{}

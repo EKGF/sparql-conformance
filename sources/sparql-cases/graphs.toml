@@ -1,0 +1,152 @@
+# GRAPH and FROM NAMED. No graph is empty, because a store may forget an empty graph.
+
+[data]
+default = ':d :p :d .'
+
+[graphs]
+g1 = ':a :p :b .'
+g2 = ':a :p :b . :c :p :g2 .'
+
+[[case]]
+id = "graph-name-in-filter"
+title = "FILTER inside GRAPH ?g doesn't see ?g"
+query = "SELECT ?g ?s { GRAPH ?g { ?s :p ?o FILTER(BOUND(?g)) } }"
+columns = ["g", "s"]
+rows = []
+follows = ["query:defn_evalGraph", "query:func-bound"]
+
+[[case]]
+id = "graph-name-in-bind"
+title = "BIND inside GRAPH ?g doesn't see ?g"
+query = "SELECT ?g ?b { GRAPH ?g { :a :p ?o BIND(BOUND(?g) AS ?b) } }"
+columns = ["g", "b"]
+rows = [[":g1", "false"], [":g2", "false"]]
+follows = ["query:defn_evalGraph", "query:func-bound"]
+
+[[case]]
+id = "graph-name-in-filter-outside"
+title = "FILTER after GRAPH ?g sees ?g"
+query = "SELECT ?g ?s ?o { GRAPH ?g { ?s :p ?o } FILTER(?g = :g1) }"
+columns = ["g", "s", "o"]
+rows = [[":g1", ":a", ":b"]]
+follows = ["query:defn_evalGraph", "query:defn_evalFilter"]
+
+[[case]]
+id = "graph-name-in-optional"
+title = "?g in OPTIONAL inside GRAPH ?g must be the name of the graph in the end"
+query = "SELECT ?g ?s ?x { GRAPH ?g { ?s :p :b OPTIONAL { ?x :p ?g } } }"
+columns = ["g", "s", "x"]
+rows = [[":g2", ":a", ":c"]]
+follows = ["query:defn_evalGraph", "query:defn_algLeftJoin"]
+
+[[case]]
+id = "graph-name-in-minus"
+title = "?g in MINUS inside GRAPH ?g shares nothing with the rows, so MINUS removes nothing"
+query = "SELECT ?g ?s { GRAPH ?g { ?s :p ?o MINUS { ?x :p ?g } } }"
+columns = ["g", "s"]
+rows = [[":g1", ":a"], [":g2", ":a"], [":g2", ":c"]]
+follows = ["query:defn_evalGraph", "query:defn_algMinus"]
+
+[[case]]
+id = "graph-minus"
+title = "MINUS inside GRAPH ?g looks at one graph at a time"
+query = "SELECT ?g ?s { GRAPH ?g { ?s :p ?o MINUS { ?s :p :b } } }"
+columns = ["g", "s"]
+rows = [[":g2", ":c"]]
+follows = ["query:defn_evalGraph", "query:defn_algMinus"]
+
+[[case]]
+id = "graph-count"
+title = "A subquery with COUNT inside GRAPH ?g counts for each graph"
+query = "SELECT ?g ?n { GRAPH ?g { SELECT (COUNT(*) AS ?n) { ?s :p ?o } } }"
+columns = ["g", "n"]
+rows = [[":g1", "1"], [":g2", "2"]]
+follows = ["query:defn_evalGraph", "query:groupby"]
+
+[[case]]
+id = "graph-count-nothing"
+title = "A graph without a match counts zero"
+query = "SELECT ?g ?n { GRAPH ?g { SELECT (COUNT(*) AS ?n) { :c :p ?o } } }"
+columns = ["g", "n"]
+rows = [[":g1", "0"], [":g2", "1"]]
+follows = ["query:defn_evalGraph", "query:groupby"]
+
+[[case]]
+id = "graph-limit"
+title = "A subquery with LIMIT inside GRAPH ?g has the limit for each graph"
+query = "SELECT ?g ?s { GRAPH ?g { SELECT ?s { ?s :p ?o } ORDER BY DESC(?s) LIMIT 1 } }"
+columns = ["g", "s"]
+rows = [[":g1", ":a"], [":g2", ":c"]]
+follows = ["query:defn_evalGraph", "query:defn_algSlice"]
+
+[[case]]
+id = "graph-values"
+title = "VALUES inside GRAPH ?g gives its rows for each graph, and ?g in it must be the name of the graph"
+query = "SELECT ?g ?x { GRAPH ?g { VALUES (?g ?x) { (UNDEF 1) (:g1 2) (:none 3) } } }"
+columns = ["g", "x"]
+rows = [[":g1", "1"], [":g1", "2"], [":g2", "1"]]
+follows = ["query:defn_evalGraph", "query:inline-data"]
+
+[[case]]
+id = "graph-absent-values"
+title = "GRAPH with a name that the dataset doesn't have gives no row, not even one of VALUES"
+query = "SELECT ?x { GRAPH :none { VALUES ?x { 1 } } }"
+columns = ["x"]
+rows = []
+follows = ["query:defn_evalGraph"]
+
+[[case]]
+id = "graph-absent-count"
+title = "GRAPH with a name that the dataset doesn't have gives no row, not even a count of zero"
+query = "SELECT ?n { GRAPH :none { SELECT (COUNT(*) AS ?n) { ?s :p ?o } } }"
+columns = ["n"]
+rows = []
+follows = ["query:defn_evalGraph"]
+
+[[case]]
+id = "graph-in-graph"
+title = "GRAPH ?h inside GRAPH ?g looks at each graph for each graph"
+query = "SELECT ?g ?h { GRAPH ?g { GRAPH ?h { :c :p ?o } } }"
+columns = ["g", "h"]
+rows = [[":g1", ":g2"], [":g2", ":g2"]]
+follows = ["query:defn_evalGraph"]
+
+[[case]]
+id = "graph-in-exists"
+title = "GRAPH ?g in EXISTS is the graph of the row"
+query = "SELECT ?g ?s { GRAPH ?g { ?s :p ?o } FILTER EXISTS { GRAPH ?g { :c :p ?x } } }"
+columns = ["g", "s"]
+rows = [[":g2", ":a"], [":g2", ":c"]]
+follows = ["query:func-filter-exists", "query:defn_evalGraph"]
+
+[[case]]
+id = "graph-default-only"
+title = "A pattern outside GRAPH looks at the default graph only"
+query = "SELECT ?s { ?s :p ?o }"
+columns = ["s"]
+rows = [[":d"]]
+follows = ["query:rdfDataset", "query:queryDataset"]
+
+[[case]]
+id = "from-named-twice"
+title = "The same name twice in FROM NAMED is one graph"
+query = "SELECT ?g ?s FROM NAMED :g1 FROM NAMED :g1 { GRAPH ?g { ?s :p ?o } }"
+columns = ["g", "s"]
+rows = [[":g1", ":a"]]
+follows = ["query:namedGraphs"]
+
+[[case]]
+id = "from-named-without-from"
+title = "With FROM NAMED and without FROM the default graph is empty"
+query = "SELECT ?s FROM NAMED :g1 { ?s :p ?o }"
+columns = ["s"]
+rows = []
+follows = ["query:specifyingDataset"]
+
+[[case]]
+id = "from-two-graphs"
+title = "FROM with two graphs merges them, so a triple of both is there once"
+query = "SELECT ?s ?o FROM :g1 FROM :g2 { ?s :p ?o }"
+columns = ["s", "o"]
+rows = [[":a", ":b"], [":c", ":g2"]]
+follows = ["query:unnamedGraph"]

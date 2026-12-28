@@ -1,0 +1,10 @@
+# ORDER BY DESC puts true before false.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#modOrderBy
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#func-boolean-less-than
+# https://www.w3.org/TR/sparql12-query/#modOrderBy
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-boolean-less-than
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?v { VALUES ?v { false true } } ORDER BY DESC(?v)

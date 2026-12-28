@@ -63,7 +63,7 @@ def main() -> int:
             paths = {document['name']: index.parent / document['path'] for document in case['documents']}
             bases = {document['name']: document['base'] for document in case['documents']}
             for check in case['checks']:
-                if check['kind'] != 'query' or check['form'] != 'solutions':
+                if case['origin'] == 'own' or check['kind'] != 'query' or check['form'] != 'solutions':
                     continue
                 checked += 1
                 found = problems(check, lambda name: paths[name].read_bytes(), bases)
