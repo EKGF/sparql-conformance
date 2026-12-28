@@ -1,0 +1,24 @@
+_:result <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/result-set#ResultSet> .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "s" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "p" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "o" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row1 .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c1 .
+_:row1c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "o" .
+_:row1c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( <http://example/a> <http://example/b> <http://example/c> )>> .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c2 .
+_:row1c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "p" .
+_:row1c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/q> .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c3 .
+_:row1c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "s" .
+_:row1c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/a> .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row2 .
+_:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c1 .
+_:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "o" .
+_:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( <http://example/s> <http://example/p> <<( <http://example/x2> <http://example/y3> "123"^^<http://www.w3.org/2001/XMLSchema#integer> )>> )>> .
+_:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c2 .
+_:row2c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "p" .
+_:row2c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/g> .
+_:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c3 .
+_:row2c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "s" .
+_:row2c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/f> .

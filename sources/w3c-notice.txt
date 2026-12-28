@@ -1,0 +1,24 @@
+{title}
+{line}
+
+Original:
+    {page}
+    of {date}
+
+{rights}
+
+Copies of the original
+----------------------
+The files in tests/ are exact copies, at the same place as in the original. Do
+not change them. Where a test is wrong, index.json gets an erratum and the file
+stays as it is.
+
+Works derived from the original
+-------------------------------
+A program made the files in derived/ and index.json from the originals. Each
+file in derived/ holds one expected result in N-Quads. index.json says from
+which file, and has the name and version of the program. These files are not
+tests of the W3C.
+
+This folder is not a test suite issued by the W3C, and the W3C does not endorse
+it.

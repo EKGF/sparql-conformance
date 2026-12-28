@@ -1,0 +1,3 @@
+<http://example/x> <http://example/n> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/x> <http://example/r> <http://example/o1> .
+<http://example/x> <http://example/r> <http://example/o4> .

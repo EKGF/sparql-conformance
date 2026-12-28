@@ -1,0 +1,2 @@
+<http://example/a> <http://example/count> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/a> <http://example/max> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .

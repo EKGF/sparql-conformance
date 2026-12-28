@@ -1,0 +1,2 @@
+<http://example/app> <http://example/dependsOn> <http://example/db> .
+<http://example/frontend> <http://example/dependsOn> <http://example/app> .

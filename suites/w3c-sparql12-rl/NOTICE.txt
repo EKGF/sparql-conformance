@@ -1,0 +1,30 @@
+Tests of the W3C for SPARQL 1.2 RL, a draft
+===========================================
+
+Original:
+    https://github.com/w3c/data-shapes/tree/1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439/shacl12-test-suite/tests/sparql-rl
+    of 2026-12-28
+
+This software or document includes material copied from or derived from
+"Tests of the W3C for SPARQL 1.2 RL, a draft",
+https://github.com/w3c/data-shapes/tree/1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439/shacl12-test-suite/tests/sparql-rl
+Copyright © 2026 World Wide Web Consortium.
+https://www.w3.org/copyright/software-license-2023/
+
+LICENSE.txt has the full text of the licence.
+
+Copies of the original
+----------------------
+The files in tests/ are exact copies, at the same place as in the original. Do
+not change them. Where a test is wrong, index.json gets an erratum and the file
+stays as it is.
+
+Works derived from the original
+-------------------------------
+A program made the files in derived/ and index.json from the originals. Each
+file in derived/ holds one expected result in N-Quads. index.json says from
+which file, and has the name and version of the program. These files are not
+tests of the W3C.
+
+This folder is not a test suite issued by the W3C, and the W3C does not endorse
+it.

@@ -1,0 +1,26 @@
+Tests of the W3C for SPARQL 1.2, a draft
+========================================
+
+Original:
+    https://github.com/w3c/rdf-tests/tree/d50a26826f57e04c356d5c30f47fc03125d2a370/sparql/sparql12
+    of 2026-12-21
+
+Copyright © 2026 World Wide Web Consortium and the contributors of the tests.
+Distributed by them under both the W3C Test Suite License and the W3C 3-clause
+BSD License. LICENSE.txt has the text of both. This folder uses the second.
+
+Copies of the original
+----------------------
+The files in tests/ are exact copies, at the same place as in the original. Do
+not change them. Where a test is wrong, index.json gets an erratum and the file
+stays as it is.
+
+Works derived from the original
+-------------------------------
+A program made the files in derived/ and index.json from the originals. Each
+file in derived/ holds one expected result in N-Quads. index.json says from
+which file, and has the name and version of the program. These files are not
+tests of the W3C.
+
+This folder is not a test suite issued by the W3C, and the W3C does not endorse
+it.

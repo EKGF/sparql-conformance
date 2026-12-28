@@ -1,0 +1,8 @@
+_:b1 <http://example/source> <http://example/ABC> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example/a> <http://example/b> <http://example/c> )>> )>> .
+_:b3 <http://example/source> <http://example/ABC> .
+_:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( _:b2 <http://example/q> <http://example/z> )>> .
+_:b4 <http://example/source> <http://example/ABC> .
+_:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example/a> <http://example/b> <http://example/c> )>> .
+_:b5 <http://example/source> <http://example/ABC> .
+_:b5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example/s> <http://example/p> <http://example/o> )>> .

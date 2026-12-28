@@ -1,0 +1,8 @@
+<http://example/g1> <http://example/graphContains> <<( _:b3 <http://example/r> <http://example/o3> )>> .
+<http://example/g1> <http://example/graphContains> <<( _:b3 <http://example/r> <http://example/o4> )>> .
+<http://example/g2> <http://example/graphContains> <<( _:b4 <http://example/pb> "abc" )>> .
+<http://example/g2> <http://example/graphContains> <<( _:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( _:b3 <http://example/r> <http://example/o3> )>> )>> .
+<http://example/g> <http://example/graphContains> <<( _:b1 <http://example/q1> <http://example/z1> )>> .
+<http://example/g> <http://example/graphContains> <<( _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example/s> <http://example/p> <http://example/o1> )>> )>> .
+<http://example/g> <http://example/graphContains> <<( _:b2 <http://example/q2> <http://example/z2> )>> .
+<http://example/g> <http://example/graphContains> <<( _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example/s> <http://example/p> <http://example/o2> )>> )>> .

@@ -1,0 +1,44 @@
+# Tests of the W3C whose expected result can't count. scripts/update_w3c.py puts them into the index. The file of the W3C stays as it is.
+# docs/w3c.md has the evidence at more length, and the oddities that change no result.
+
+[[erratum]]
+id = "result-changes-the-data"
+suite = "w3c-sparql11"
+cases = ["cast-cast-decimal"]
+class = "wrong-file"
+reason = """
+The result has values that are not in the data. The query gives ?v as it is, next to its cast to xsd:decimal. The data has 0E1 and 1E0, as \
+xsd:double and as xsd:float. The result has "0.0" and "1.0" for them, so another spelling and therefore another RDF term. The five other tests of \
+casts use the same data, and their results have "0E1" and "1E0"."""
+reference = "https://www.w3.org/TR/rdf11-concepts/#dfn-literal-term-equality"
+
+[[erratum]]
+id = "short-form-changes-the-term"
+suite = "w3c-sparql11"
+cases = ["csv-tsv-res-tsv03"]
+class = "wrong-file"
+reason = """
+The result has 1.0e6 where the data has "1.0E6"^^xsd:double. In Turtle, 1.0e6 is the literal with a small e, so another RDF term. The format \
+allows the short form for a number, but the right one here is 1.0E6. csv03 has the same query and data, and 1.0E6."""
+reference = "https://www.w3.org/TR/turtle/#abbrev"
+
+[[erratum]]
+id = "rules-are-missing"
+suite = "w3c-sparql11"
+cases = ["entailment-rif01", "entailment-rif03", "entailment-rif04", "entailment-rif06"]
+class = "wrong-file"
+reason = """
+The question isn't complete. The data points to a file with rules in RIF by rif:usedWithProfile, and the repository has none of these files. Without \
+the rules nobody can find the expected answer."""
+reference = "https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/#RIFCoreEntRegime"
+
+[[erratum]]
+id = "order-of-triple-terms-is-undefined"
+suite = "w3c-sparql12"
+cases = ["eval-triple-terms-order-2"]
+class = "wrong-label"
+reason = """
+More than one answer is right, and the test allows only one. It expects six triple terms in a fixed order. SPARQL 1.2, section 15.1, puts triple terms after \
+literals, but names two triple terms as an example of a pair "for which the relative order is undefined". order-1 asks only for the order of the \
+kinds of terms, and that is right."""
+reference = "https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#modOrderBy"

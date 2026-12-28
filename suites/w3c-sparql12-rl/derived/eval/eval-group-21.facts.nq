@@ -1,0 +1,2 @@
+<http://example/a> <http://example/p> <http://example/c> .
+<http://example/a> <http://example/pCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

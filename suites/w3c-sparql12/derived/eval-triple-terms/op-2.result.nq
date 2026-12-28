@@ -1,0 +1,34 @@
+_:result <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/result-set#ResultSet> .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "left" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "right" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "x" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row1 .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c1 .
+_:row1c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "left" .
+_:row1c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( <http://example/a> <http://example/b> "123"^^<http://www.w3.org/2001/XMLSchema#integer> )>> .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c2 .
+_:row1c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "right" .
+_:row1c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( <http://example/a> <http://example/b> "123.0"^^<http://www.w3.org/2001/XMLSchema#decimal> )>> .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c3 .
+_:row1c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "x" .
+_:row1c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/x1> .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row2 .
+_:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c1 .
+_:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "left" .
+_:row2c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( <http://example/a> <http://example/q> <<( <http://example/a> <http://example/b> "123"^^<http://www.w3.org/2001/XMLSchema#integer> )>> )>> .
+_:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c2 .
+_:row2c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "right" .
+_:row2c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( <http://example/a> <http://example/q> <<( <http://example/a> <http://example/b> "123.0"^^<http://www.w3.org/2001/XMLSchema#decimal> )>> )>> .
+_:row2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row2c3 .
+_:row2c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "x" .
+_:row2c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/x3> .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row3 .
+_:row3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row3c1 .
+_:row3c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "left" .
+_:row3c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( _:b1 <http://example/b> "123e0"^^<http://www.w3.org/2001/XMLSchema#double> )>> .
+_:row3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row3c2 .
+_:row3c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "right" .
+_:row3c2 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <<( _:b1 <http://example/b> "123"^^<http://www.w3.org/2001/XMLSchema#integer> )>> .
+_:row3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row3c3 .
+_:row3c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "x" .
+_:row3c3 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> <http://example/x6> .

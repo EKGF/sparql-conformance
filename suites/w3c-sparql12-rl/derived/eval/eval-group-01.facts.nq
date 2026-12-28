@@ -1,0 +1,2 @@
+<http://example/db> <http://example/vulnerabilityCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/frontend> <http://example/vulnerabilityCount> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,2 @@
+<http://example/staff> <http://example/employees> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/staff> <http://example/rows> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .

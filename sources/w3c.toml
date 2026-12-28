@@ -1,0 +1,13 @@
+# The commits that the suites of the W3C come from. `retrieved` is the day on which we fetched them.
+
+[rdf-tests]
+repository = "https://github.com/w3c/rdf-tests"
+commit = "d50a26826f57e04c356d5c30f47fc03125d2a370"
+date = "2026-12-21"
+retrieved = "2026-12-28"
+
+[data-shapes]
+repository = "https://github.com/w3c/data-shapes"
+commit = "1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439"
+date = "2026-12-28"
+retrieved = "2026-12-28"

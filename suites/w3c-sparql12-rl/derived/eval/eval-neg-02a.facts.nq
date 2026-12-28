@@ -1,0 +1,3 @@
+<http://example/X> <http://example/p> "AAA" .
+<http://example/x> <http://example/level0> "123"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/x> <http://example/q> "999"^^<http://www.w3.org/2001/XMLSchema#integer> .

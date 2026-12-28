@@ -1,0 +1,3 @@
+<http://example.org/a> <http://example.org/b> <http://example.org/c> .
+<http://example.org/g1> <http://example.org/p> "q" .
+<http://example.org/g2> <http://example.org/p> "q" .

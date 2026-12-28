@@ -1,0 +1,2 @@
+<http://example/p1> <http://example/children> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/p1> <http://example/pets> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

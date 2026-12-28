@@ -1,0 +1,2 @@
+<http://example/b> <http://example/n> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/b> <http://example/sum> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .

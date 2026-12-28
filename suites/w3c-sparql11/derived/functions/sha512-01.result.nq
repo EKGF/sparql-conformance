@@ -1,0 +1,6 @@
+_:result <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/sw/DataAccess/tests/result-set#ResultSet> .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#resultVariable> "hash" .
+_:result <http://www.w3.org/2001/sw/DataAccess/tests/result-set#solution> _:row1 .
+_:row1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#binding> _:row1c1 .
+_:row1c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#variable> "hash" .
+_:row1c1 <http://www.w3.org/2001/sw/DataAccess/tests/result-set#value> "f7fbba6e0636f890e56fbbf3283e524c6fa3204ae298382d624741d0dc6638326e282c41be5e4254d8820772c5518a2c5a8c0c7f7eda19594a7eb539453e1ed7" .

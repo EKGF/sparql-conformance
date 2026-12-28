@@ -1,0 +1,2 @@
+<http://example/lang/en> <http://example/labelCount> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/lang/fr> <http://example/labelCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,2 @@
+<http://example/ages> <http://example/max> "30"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/ages> <http://example/min> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,3 @@
+<http://example/all> <http://example/count> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/all> <http://example/countVar> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example/all> <http://example/sum> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .

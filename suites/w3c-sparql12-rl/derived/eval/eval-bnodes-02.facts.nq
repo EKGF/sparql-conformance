@@ -1,0 +1,3 @@
+<http://example/s> <http://example/p> <http://example/o> .
+_:b1 <http://example/q> "Rule" .
+_:b2 <http://example/q> "Rule" .

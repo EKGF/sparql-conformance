@@ -1,0 +1,18 @@
+# Tests of the W3C that are not in our suites, with the reason. scripts/update_w3c.py fails when a test is in no suite and not here.
+
+# By the type of the test.
+[types]
+ProtocolTest = "It asks a running server over HTTP. The index has no such question yet"
+GraphStoreProtocolTest = "It asks a running server over HTTP. The index has no such question yet"
+ServiceDescriptionTest = "It asks a running server for the description of itself. The index has no such question yet"
+
+# By the file of the manifest.
+[manifests]
+"sparql/sparql11/http-rdf-update/manifest.ttl" = "The W3C marks these tests as deprecated, and no other manifest includes them"
+"sparql/sparql10/open-world/sameTerm-manifest.ttl" = "The files of the queries are missing, and no other manifest includes these tests. They ask for the difference between plain literals and xsd:string, which RDF 1.1 no longer has"
+"sparql/sparql10/sort/extended-manifest.ttl" = "Only a manifest of extensions includes this test, and the main ones don't. It asks for the order of plain literals and xsd:string, which RDF 1.1 no longer distinguishes"
+
+# Tests that a manifest describes, but doesn't have in its list of entries.
+[unlisted]
+"http://www.w3.org/2001/sw/DataAccess/tests/data-r2/optional-filter/manifest#dawg-optional-filter-005-simplified" = "The W3C took it out of the list of entries. It has the reading of a filter in double braces that was not chosen; the test with the chosen one is in the suite"
+"http://www.w3.org/2009/sparql/docs/tests/data-sparql11/graph-store-protocol/manifest#head_non_existing_direct" = "It is not in the list of entries, which looks like an oversight. It asks a running server over HTTP, like the others of its kind"

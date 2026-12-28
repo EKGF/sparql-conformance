@@ -1,0 +1,4 @@
+<http://example/a> <http://example/b1> <http://example/c1> .
+<http://example/a> <http://example/b2> <http://example/c2> .
+<http://example/a> <http://example/b> <http://example/c1> .
+<http://example/a> <http://example/b> <http://example/c2> .

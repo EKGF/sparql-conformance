@@ -1,0 +1,5 @@
+<http://example.org/c> <http://xmlns.com/foaf/0.1/knows> <http://example.org/d> .
+<http://example.org/c> <http://xmlns.com/foaf/0.1/mbox> "chris@example.org" .
+<http://example.org/c> <http://xmlns.com/foaf/0.1/name> "Chris" .
+<http://example.org/d> <http://xmlns.com/foaf/0.1/mbox> "dan@example.org" .
+<http://example.org/d> <http://xmlns.com/foaf/0.1/name> "Dan" .
