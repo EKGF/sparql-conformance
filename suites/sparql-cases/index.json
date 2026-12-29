@@ -3176,6 +3176,61 @@
       ]
     },
     {
+      "id": "group-concat-unbound",
+      "name": "group-concat-unbound",
+      "iri": null,
+      "title": "GROUP_CONCAT has no value if one of the values is unbound",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "query",
+          "path": "cases/group-concat-unbound/query.rq",
+          "media_type": "application/sparql-query",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "51da04e9237ac19d531875a5e87d23c242a37d1dd6b0cc088434e5f2f5039e7e",
+          "derived_from": null
+        },
+        {
+          "name": "result",
+          "path": "cases/group-concat-unbound/result.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2e4a5b6e95440228a81d3f9cc46ced2d7cd1baa72d53f8f5c5e2079d210323f1",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "group-concat-unbound/query",
+          "kind": "query",
+          "query": "query",
+          "dataset": [],
+          "services": [],
+          "requires": [],
+          "form": "solutions",
+          "ordered": false,
+          "reduced": false,
+          "calculated": [
+            "v",
+            "c"
+          ],
+          "result": "result",
+          "profiles": [
+            "sparql11-query",
+            "sparql12-query-basic",
+            "sparql12-query"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "in-by-value",
       "name": "in-by-value",
       "iri": null,
@@ -5267,6 +5322,122 @@
       ]
     },
     {
+      "id": "regex-flag-m-end",
+      "name": "regex-flag-m-end",
+      "iri": null,
+      "title": "With the flag m, $ is the place before each line end, and the end of the text only if the last character is no line end",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "query",
+          "path": "cases/regex-flag-m-end/query.rq",
+          "media_type": "application/sparql-query",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "afd1f181419a05b943c3929815bfd54cc6c078bcf4d9d81ee61f74c149a87146",
+          "derived_from": null
+        },
+        {
+          "name": "result",
+          "path": "cases/regex-flag-m-end/result.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a1d6329d101af9a11943b7354b363ae7a7b6090dcbd980e152de2b90b3268cfe",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "regex-flag-m-end/query",
+          "kind": "query",
+          "query": "query",
+          "dataset": [],
+          "services": [],
+          "requires": [],
+          "form": "solutions",
+          "ordered": false,
+          "reduced": false,
+          "calculated": [
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5"
+          ],
+          "result": "result",
+          "profiles": [
+            "sparql11-query",
+            "sparql12-query-basic",
+            "sparql12-query"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "regex-flag-m-start",
+      "name": "regex-flag-m-start",
+      "iri": null,
+      "title": "With the flag m, ^ is also the place behind a line end, but not behind one that is the last character",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "query",
+          "path": "cases/regex-flag-m-start/query.rq",
+          "media_type": "application/sparql-query",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "46254e748efecc6fbba30b60f7052a99ebf6470a888eff371153f6eac37d291d",
+          "derived_from": null
+        },
+        {
+          "name": "result",
+          "path": "cases/regex-flag-m-start/result.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "193a9c10596d33a9c7aa85f46e36d9878037c6b9b4f787f2fa08509f0518e663",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "regex-flag-m-start/query",
+          "kind": "query",
+          "query": "query",
+          "dataset": [],
+          "services": [],
+          "requires": [],
+          "form": "solutions",
+          "ordered": false,
+          "reduced": false,
+          "calculated": [
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5"
+          ],
+          "result": "result",
+          "profiles": [
+            "sparql11-query",
+            "sparql12-query-basic",
+            "sparql12-query"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "regex-flags-x-i",
       "name": "regex-flags-x-i",
       "iri": null,
@@ -6646,6 +6817,40 @@
       ]
     },
     {
+      "id": "select-alias-of-aggregate",
+      "name": "select-alias-of-aggregate",
+      "iri": null,
+      "title": "An expression may use the variable of an aggregate that is earlier in the same SELECT",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "read",
+          "path": "cases/select-alias-of-aggregate/read.rq",
+          "media_type": "application/sparql-query",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3f691cdbe2ee805b92763ce4da1fd469d1c1630361df0b655a382c28788eb6b0",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "select-alias-of-aggregate/read",
+          "kind": "read",
+          "document": "read",
+          "profiles": [
+            "sparql12-query-basic",
+            "sparql12-query"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "select-boolean-in-capitals",
       "name": "select-boolean-in-capitals",
       "iri": null,
@@ -6809,6 +7014,132 @@
           "reduced": false,
           "calculated": [
             "s"
+          ],
+          "result": "result",
+          "profiles": [
+            "sparql11-query",
+            "sparql12-query-basic",
+            "sparql12-query"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "sum-avg-only-unbound",
+      "name": "sum-avg-only-unbound",
+      "iri": null,
+      "title": "If all values are unbound, SUM has no value, and AVG is 0, because COUNT is 0",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "query",
+          "path": "cases/sum-avg-only-unbound/query.rq",
+          "media_type": "application/sparql-query",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "da0e435500541068ac0cd05c31d1950860bf5dd5d7bc93b465e6245f6d9eb7b2",
+          "derived_from": null
+        },
+        {
+          "name": "result",
+          "path": "cases/sum-avg-only-unbound/result.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5219530c5bbd740fde59f61e3253529ddb3cf71167148efdf0dc13e0ed38a861",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "sum-avg-only-unbound/query",
+          "kind": "query",
+          "query": "query",
+          "dataset": [],
+          "services": [],
+          "requires": [],
+          "form": "solutions",
+          "ordered": false,
+          "reduced": false,
+          "calculated": [
+            "sum",
+            "avg",
+            "c"
+          ],
+          "result": "result",
+          "profiles": [
+            "sparql11-query",
+            "sparql12-query-basic",
+            "sparql12-query"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "sum-avg-unbound",
+      "name": "sum-avg-unbound",
+      "iri": null,
+      "title": "SUM and AVG have no value for a group with an unbound value, and do for the other groups",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "query",
+          "path": "cases/sum-avg-unbound/query.rq",
+          "media_type": "application/sparql-query",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2a262000adec66674310b269c6a6244100dea9a2ce426071ab76640eea47e60d",
+          "derived_from": null
+        },
+        {
+          "name": "data",
+          "path": "cases/sum-avg-unbound/data.ttl",
+          "media_type": "text/turtle",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b23f32528b043f48c3f1784abda2ee5883b3e4492bb392e8eb10805a899d9993",
+          "derived_from": null
+        },
+        {
+          "name": "result",
+          "path": "cases/sum-avg-unbound/result.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "42753f188066f734f25e11b4c2517a9c861888a2b621ecd583e0446aaeac8f04",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "sum-avg-unbound/query",
+          "kind": "query",
+          "query": "query",
+          "dataset": [
+            {
+              "graph": null,
+              "document": "data"
+            }
+          ],
+          "services": [],
+          "requires": [],
+          "form": "solutions",
+          "ordered": false,
+          "reduced": false,
+          "calculated": [
+            "sum",
+            "avg",
+            "c"
           ],
           "result": "result",
           "profiles": [

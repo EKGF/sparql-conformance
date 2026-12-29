@@ -33,8 +33,9 @@ PAGES = {
     'xpath': ('https://www.w3.org/TR/2010/REC-xpath-functions-20101214/', 'https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/'),
     'xsd': ('https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/',) * 2,
 }
+QUERY = {'1.1': ['sparql11-query'], '1.2': ['sparql12-query-basic', 'sparql12-query']}
 PROFILES = {
-    'query': {'1.1': ['sparql11-query'], '1.2': ['sparql12-query-basic', 'sparql12-query']},
+    'query': QUERY, 'read': QUERY,
     'update': {'1.1': ['sparql11-update'], '1.2': ['sparql12-update']},
 }
 # A product may refuse numbers of more than 18 digits, but may not give a wrong answer for them.
@@ -62,7 +63,7 @@ class Case:
         self.id, self.title, self.follows = entry.pop('id'), entry.pop('title'), entry.pop('follows')
         self.versions = entry.pop('versions', list(VERSIONS))
         self.requires = [LONG_NUMBERS] if entry.pop('long_numbers', False) else []
-        self.kind = 'update' if 'update' in entry else 'query'
+        self.kind = next((kind for kind in ('update', 'read') if kind in entry), 'query')
         if 'asks' in entry:
             entry |= self.patterns(entry.pop('asks'))
         self.text = entry.pop(self.kind)
@@ -127,8 +128,12 @@ class Case:
         about = ''.join(f'# {line}\n' for line in (f'{self.title}.', *self.sections()))
         ending = 'ru' if self.kind == 'update' else 'rq'
         text = self.add(self.kind, ending, f'{about}{head("PREFIX")}\n{self.text}\n'.encode())
-        fields = {self.kind: text, 'dataset': self.dataset('data', self.data, self.graphs, self.turtle), 'services': [],
-                  'requires': self.requires, **self.result()}
+        if self.kind == 'read':
+            # The question is only if this is a query. So there is no data and no result.
+            fields = {'document': text}
+        else:
+            fields = {self.kind: text, 'dataset': self.dataset('data', self.data, self.graphs, self.turtle), 'services': [],
+                      'requires': self.requires, **self.result()}
         if self.entry:
             raise ValueError(f'{self.id}: unknown fields: {", ".join(self.entry)}')
         profiles = [name for version in self.versions for name in PROFILES[self.kind][version]]

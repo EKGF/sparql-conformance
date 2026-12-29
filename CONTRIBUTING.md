@@ -28,7 +28,7 @@ Do not edit the files in `suites/`. Programs write them:
 ## Rules
 
 - A case says what is right by the specification, and never what a product does. Name the sections in `follows`. If the text leaves a choice,
-  don't make a case of it.
+  don't make a case of it. If it doesn't, never leave out a case because a product fails it, also if that product is ours.
 - Never change a file of the W3C. If a test is wrong, add an erratum with evidence to `sources/errata.toml`.
 - Results of other products don't belong here.
 - Suites keep a checksum of each document. So Git never changes line ends here; see `.gitattributes`.

@@ -1,5 +1,6 @@
 # Counting, joining texts, and values that come back as they were.
-# Only COUNT leaves out what is unbound, so the other functions are not asked about it: see docs/cases.md.
+# Only COUNT leaves out what is unbound. SUM, AVG and GROUP_CONCAT have an error then, and so no value. MIN, MAX and SAMPLE are not asked
+# about it: see docs/cases.md.
 
 [[case]]
 id = "count-unbound"
@@ -41,6 +42,38 @@ query = "SELECT ?s (COUNT(?x) AS ?c) { ?s :absent ?x } GROUP BY ?s"
 columns = ["s", "c"]
 rows = []
 follows = ["query:groupby", "query:defn_algGroup"]
+
+[[case]]
+id = "sum-avg-unbound"
+title = "SUM and AVG have no value for a group with an unbound value, and do for the other groups"
+data = ':a a :T ; :part :a1, :a2 . :a1 :n 5 . :a2 :n 6 . :b a :T ; :part :b1, :b2 . :b1 :n 5 .'
+query = "SELECT ?s (SUM(?n) AS ?sum) (AVG(?n) AS ?avg) (COUNT(*) AS ?c) { ?s a :T ; :part ?part OPTIONAL { ?part :n ?n } } GROUP BY ?s"
+columns = ["s", "sum", "avg", "c"]
+rows = [[":a", "11", "5.5", "2"], [":b", "", "", "2"]]
+follows = ["query:aggregateAlgebra", "query:evaluation", "query:defn_aggSum", "query:defn_aggAvg", "query:defn_extend"]
+
+[[case]]
+id = "sum-avg-only-unbound"
+title = "If all values are unbound, SUM has no value, and AVG is 0, because COUNT is 0"
+query = "SELECT (SUM(?x) AS ?sum) (AVG(?x) AS ?avg) (COUNT(?x) AS ?c) { VALUES ?x { UNDEF UNDEF } }"
+columns = ["sum", "avg", "c"]
+rows = [["", "0", "0"]]
+follows = ["query:aggregateAlgebra", "query:evaluation", "query:defn_aggSum", "query:defn_aggAvg", "query:defn_extend"]
+
+[[case]]
+id = "group-concat-unbound"
+title = "GROUP_CONCAT has no value if one of the values is unbound"
+query = "SELECT (GROUP_CONCAT(?x) AS ?v) (COUNT(*) AS ?c) { VALUES ?x { \"a\" UNDEF \"a\" } }"
+columns = ["v", "c"]
+rows = [["", "3"]]
+follows = ["query:aggregateAlgebra", "query:evaluation", "query:defn_aggGroupConcat", "query:defn_extend"]
+
+[[case]]
+id = "select-alias-of-aggregate"
+title = "An expression may use the variable of an aggregate that is earlier in the same SELECT"
+read = "SELECT ?s (COUNT(?x) AS ?n) (?n + 1 AS ?next) { ?s :p ?x } GROUP BY ?s"
+versions = ["1.2"]
+follows = ["query:aggregateRestrictions", "query:selectExpressions"]
 
 [[case]]
 id = "group-concat-one"

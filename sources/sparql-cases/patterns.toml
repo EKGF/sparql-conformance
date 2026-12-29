@@ -8,6 +8,18 @@ asks = [['"a\n"', '^a$', "", false], ['"a"', '^a$', "", true], ['"b\na"', '^a$',
 follows = ["query:func-regex", "xpath:regex-syntax", "xpath:flags"]
 
 [[case]]
+id = "regex-flag-m-start"
+title = "With the flag m, ^ is also the place behind a line end, but not behind one that is the last character"
+asks = [['"a\nb"', 'a\n^b', "m", true], ['"a\nb"', 'a\n^b', "", false], ['"a\n"', 'a\n^', "m", false], ['"a\n\n"', 'a\n^', "m", true], ['"a\n"', 'a\n', "m", true]]
+follows = ["query:func-regex", "xpath:flags"]
+
+[[case]]
+id = "regex-flag-m-end"
+title = "With the flag m, $ is the place before each line end, and the end of the text only if the last character is no line end"
+asks = [['"a\nb"', 'a$', "m", true], ['"a\nb"', 'b$', "m", true], ['"a\n"', 'a$', "m", true], ['"a\n"', 'a\n$', "m", false], ['"a\n"', 'a\n$', "", true]]
+follows = ["query:func-regex", "xpath:flags"]
+
+[[case]]
 id = "regex-dot"
 title = "The dot doesn't match a line end, unless the flag s is there"
 asks = [['"a\nb"', '^a.b$', "", false], ['"a\nb"', '^a.b$', "s", true], ['"a-b"', '^a.b$', "", true]]

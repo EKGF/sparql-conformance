@@ -1,0 +1,8 @@
+# An expression may use the variable of an aggregate that is earlier in the same SELECT.
+# https://www.w3.org/TR/sparql12-query/#aggregateRestrictions
+# https://www.w3.org/TR/sparql12-query/#selectExpressions
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?s (COUNT(?x) AS ?n) (?n + 1 AS ?next) { ?s :p ?x } GROUP BY ?s

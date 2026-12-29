@@ -89,12 +89,12 @@ async fn is_whole(suite: &SparqlSuite, folder: &str, cases: usize) {
 #[tokio::test(flavor = "multi_thread")]
 async fn the_suite_sparql_cases_is_whole() {
     let suite = SparqlSuite::sparql_cases().unwrap();
-    is_whole(&suite, "sparql-cases", 120).await;
+    is_whole(&suite, "sparql-cases", 126).await;
     let expected: [(Part, &[(&str, usize)]); 5] = [
-        (Part::Query11, &[("query", 108)]),
+        (Part::Query11, &[("query", 113)]),
         (Part::Update11, &[("update", 12)]),
-        (Part::QueryBasic12, &[("query", 106)]),
-        (Part::Query12, &[("query", 106)]),
+        (Part::QueryBasic12, &[("query", 111), ("read", 1)]),
+        (Part::Query12, &[("query", 111), ("read", 1)]),
         (Part::Update12, &[("update", 12)]),
     ];
     for (part, numbers) in expected {

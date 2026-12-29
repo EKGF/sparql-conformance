@@ -1,0 +1,16 @@
+# If all values are unbound, SUM has no value, and AVG is 0, because COUNT is 0.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#aggregateAlgebra
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#evaluation
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggSum
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_aggAvg
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#defn_extend
+# https://www.w3.org/TR/sparql12-query/#aggregateAlgebra
+# https://www.w3.org/TR/sparql12-query/#evaluation
+# https://www.w3.org/TR/sparql12-query/#defn_aggSum
+# https://www.w3.org/TR/sparql12-query/#defn_aggAvg
+# https://www.w3.org/TR/sparql12-query/#defn_extend
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (SUM(?x) AS ?sum) (AVG(?x) AS ?avg) (COUNT(?x) AS ?c) { VALUES ?x { UNDEF UNDEF } }

@@ -1,0 +1,16 @@
+# With the flag m, ^ is also the place behind a line end, but not behind one that is the last character.
+# https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#func-regex
+# https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#flags
+# https://www.w3.org/TR/sparql12-query/#func-regex
+# https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#flags
+PREFIX : <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+  (REGEX("a\nb", "a\\n^b", "m") AS ?v1)
+  (REGEX("a\nb", "a\\n^b") AS ?v2)
+  (REGEX("a\n", "a\\n^", "m") AS ?v3)
+  (REGEX("a\n\n", "a\\n^", "m") AS ?v4)
+  (REGEX("a\n", "a\\n", "m") AS ?v5)
+{}
