@@ -7,13 +7,14 @@ rust-version = "1.99.1"
 # The code is MIT (LICENSE). The package also holds tests of the W3C: those for SPARQL under its 3-clause BSD licence, with two old files under its
 # software notice of 2002, and those for SPARQL RL under its Software and Document License of 2023. See LICENSE.txt in each folder of suites/.
 # The licence of 2023 has no name of its own in SPDX: it is the one of 2015 with another name for the W3C.
-license = "MIT AND BSD-3-Clause AND W3C AND W3C-20150513"
+# The texts are CC BY-SA 4.0, see LICENSE-CC-BY-SA-4.0.txt and README.md.
+license = "MIT AND CC-BY-SA-4.0 AND BSD-3-Clause AND W3C AND W3C-20150513"
 repository = "https://github.com/EKGF/sparql-conformance"
 homepage = "https://ekgf.org/sparql-conformance/"
 readme = "README.md"
 keywords = ["sparql", "rdf", "conformance", "query", "w3c"]
 categories = ["development-tools::testing"]
-include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
+include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/LICENSE-CC-BY-SA-4.0.txt", "/README.md"]
 # The release gate. It is closed: nothing can be released or published.
 # `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
 publish = false
