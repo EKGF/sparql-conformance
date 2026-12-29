@@ -52,8 +52,8 @@ Nothing can be released while `Cargo.toml` has `publish = false`. That is the ga
 An owner opens it once, in this order:
 
 1. Release `conformance-core`. Wait until crates.io has it.
-2. Here, on `main` and before the first push: remove `.cargo/config.toml`, and run `cargo update --workspace` and
-   `python3 scripts/test_package.py`. `Cargo.lock` now has the source and the checksum of both crates. Commit it.
+2. Here, on `main` and before the first push: remove `.cargo/config.toml`, and run `cargo update --workspace`. `Cargo.lock` now has the source and
+   the checksum of both crates. Commit it. Then run `python3 scripts/test_package.py`, which refuses changes that aren't committed.
 3. Make the repository `EKGF/sparql-conformance`, push `main`, and set Pages to "GitHub Actions". Make the environments `github-pages` and
    `crates-io`, both only for `main`. Wait until CI passes.
 4. On a branch: set `version = "0.0.1"` and `publish = ["crates-io"]`, run `cargo update --workspace`, and commit. Then run `cargo publish` with
