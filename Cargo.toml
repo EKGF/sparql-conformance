@@ -20,7 +20,6 @@ include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Carg
 publish = false
 
 [dependencies]
-# Until it is published, a local copy stands in for it. See CONTRIBUTING.md.
 conformance-core = { version = "0.0", features = ["drafts"] }
 
 [dev-dependencies]

@@ -2,18 +2,17 @@
 
 You need Rust, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The toolchain is in `rust-toolchain.toml`.
 
-## Until `conformance-core` and `conformance-profiles` are on crates.io
+## With a local copy of `conformance-core`
 
-`Cargo.toml` asks crates.io for `conformance-core`, which needs `conformance-profiles`. Until they are published there, Cargo needs local
-copies. Clone [both](https://github.com/EKGF) next to this folder, and write `.cargo/config.toml` here:
+Cargo takes `conformance-core` from crates.io. To try a change there with this crate, clone
+[it](https://github.com/EKGF/conformance-core) next to this folder, and write `.cargo/config.toml` here:
 
 ```toml
 [patch.crates-io]
 conformance-core.path = "../conformance-core"
-conformance-profiles.path = "../conformance-profiles"
 ```
 
-Git ignores the file, so it never gets into a commit or a package. Remove it after both releases.
+Git ignores the file, so it never gets into a commit or a package. Cargo then changes `Cargo.lock` too: don't commit that.
 
 ## Test
 
