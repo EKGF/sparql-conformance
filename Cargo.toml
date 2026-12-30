@@ -1,7 +1,7 @@
 [package]
 name = "sparql-conformance"
 description = "Conformance suites for SPARQL: the tests of the W3C for 1.0, 1.1, and the drafts of 1.2 and of SPARQL 1.2 RL"
-version = "0.0.2"
+version = "0.0.3"
 edition = "2024"
 rust-version = "1.99.1"
 # The code is MIT (LICENSE). The package also holds tests of the W3C: those for SPARQL under its 3-clause BSD licence, with two old files under its
